@@ -17,7 +17,9 @@ static var fun_value: int = -1
 func _ready() -> void:
 	current = self
 	print("current? " , current.inventory)
-	cur_scene.set(get_ch_num(),get_tree().current_scene.scene_file_path)
+	var ch_num = get_ch_num()
+	if ch_num != -1:
+		cur_scene.set(get_ch_num(),get_tree().current_scene.scene_file_path)
 	load_game()
 	if fun_value == -1:
 		fun_value = randi_range(1, 99)
@@ -26,7 +28,10 @@ func get_ch_num():
 	var scene_f = get_tree().current_scene.scene_file_path
 	var regex = RegEx.new()
 	regex.compile(r"Ch([0-9]+)")
-	return regex.search(scene_f).get_string(1).to_int()
+	var res = regex.search(scene_f)
+	if not res:
+		return -1
+	return res.get_string(1).to_int()
 
 func bg_music_change(to: float, period: float, new_track: String = "") -> void:
 	if new_track == "NONE":
@@ -123,7 +128,20 @@ static func find_nodes_with_meta(node: Node, meta_tag: String, value: bool):
 		else:
 			node.process_mode = Node.PROCESS_MODE_DISABLED
 			node.visible = false
-
-	
 	for child in node.get_children():
 		find_nodes_with_meta(child, meta_tag,value)
+
+static var card_scene = preload("res://Prefabs/Character_Card.tscn")
+static var card_instance = null
+static var card_loaded: bool = false
+static func card_intro(texture_dir: String):
+	card_instance = card_scene.instantiate()
+	card_instance.get_node("AnimationPlayer/Sprite2D").texture = load("res://sprites/cards/" + texture_dir + ".png")
+	card_instance.get_node("AnimationPlayer/Back/" +  texture_dir).visible = true
+	current.get_node("CanvasLayer").add_child(card_instance)
+	card_loaded = true
+
+static func end_card_intro():
+	card_instance.free()
+	card_instance = null
+	card_loaded = false

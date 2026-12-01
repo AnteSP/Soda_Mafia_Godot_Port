@@ -16,10 +16,15 @@ static var last_item = null
 static var last_panel = null
 static var last_nums = 1
 static func start_anim(Item: InvItem,recipe_override: String = ""):
+	if not Item:
+		return
+	start_anim_raw(Item.name,Item.texture,recipe_override)
+
+static func start_anim_raw(i_name: String, i_texture: Texture2D,recipe_override: String = ""):
 	#var i = current.notis.size()
-	if last_item and Item and Item.name == last_item.name:
+	if last_item and i_name == last_item:
 		last_nums = last_nums + 1
-		last_panel.start_anim(Item.name,Item.texture,last_nums)
+		last_panel.start_anim(i_name,i_texture,last_nums)
 		return
 	else:
 		last_nums = 1
@@ -31,7 +36,7 @@ static func start_anim(Item: InvItem,recipe_override: String = ""):
 			if recipe_override != "":
 				n.start_anim(recipe_override,load("res://sprites/items/Recipe.png"))
 			else:
-				n.start_anim(Item.name,Item.texture)
+				n.start_anim(i_name,i_texture)
 			last_panel = n
 		elif n.name.ends_with("anim"):
 			n.position.y -= n.size.y
@@ -44,6 +49,6 @@ static func start_anim(Item: InvItem,recipe_override: String = ""):
 		if recipe_override != "":
 			last_panel.start_anim(recipe_override,load("res://sprites/items/Recipe.png"))
 		else:
-			highest_node.start_anim(Item.name,Item.texture)
+			highest_node.start_anim(i_name,i_texture)
 		last_panel = highest_node
-	last_item = Item
+	last_item = i_name

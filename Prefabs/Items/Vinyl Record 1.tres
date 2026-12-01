@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="InvItem" load_steps=3 format=3 uid="uid://c7v5yk1qlccci"]
+
+[ext_resource type="Script" uid="uid://bymup841uavx4" path="res://scripts/inventory_item.gd" id="1_j8rds"]
+[ext_resource type="Texture2D" uid="uid://d3dnmogx38b8q" path="res://sprites/items/vinyl.png" id="2_j8rds"]
+
+[resource]
+script = ExtResource("1_j8rds")
+name = "Vinyl Record 1"
+desc = "Chris Norman, Suzi Quatro - Stumblin' in"
+texture = ExtResource("2_j8rds")
+metadata/_custom_type_script = "uid://bymup841uavx4"

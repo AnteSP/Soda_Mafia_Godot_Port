@@ -1,4 +1,4 @@
-[gd_scene load_steps=158 format=4 uid="uid://ck46hd5aiskji"]
+[gd_scene load_steps=199 format=4 uid="uid://ck46hd5aiskji"]
 
 [ext_resource type="Script" uid="uid://cjtdyp5xkknga" path="res://scripts/stats.gd" id="1_3aw6c"]
 [ext_resource type="Texture2D" uid="uid://chp6s7w57sspi" path="res://sprites/tileset.png" id="1_gk4mc"]
@@ -64,6 +64,21 @@
 [ext_resource type="Resource" uid="uid://yjyil7hgmwvd" path="res://Prefabs/Items/Soda Machine.tres" id="45_34pti"]
 [ext_resource type="Shader" uid="uid://ddtf7047f335t" path="res://SCREEN.gdshader" id="45_vxgx1"]
 [ext_resource type="Texture2D" uid="uid://cbyrgxyep37lf" path="res://sprites/machinery/soda_atlas.tres" id="46_mlafc"]
+[ext_resource type="Script" uid="uid://c1kqlcpxsy0xq" path="res://scripts/Interactable.gd" id="65_m4arm"]
+[ext_resource type="Resource" uid="uid://sjmgflob6aci" path="res://Prefabs/Items/Water Bottle.tres" id="66_xu78r"]
+[ext_resource type="Texture2D" uid="uid://ilanluox2pfq" path="res://sprites/machinery/well.png" id="67_j3r7l"]
+[ext_resource type="Resource" uid="uid://xda64nwy2vqv" path="res://Prefabs/Items/Apple.tres" id="68_py84l"]
+[ext_resource type="Texture2D" uid="uid://c6imo8tdgucx6" path="res://sprites/env/apple tree-Sheet.png" id="69_gbxau"]
+[ext_resource type="Texture2D" uid="uid://bue4vel0cg2sg" path="res://sprites/env/apple tree-Sheet w player.png" id="70_bfiuh"]
+[ext_resource type="AudioStream" uid="uid://ck47tc0yvha2k" path="res://sound/rustling.mp3" id="71_fqv0y"]
+[ext_resource type="Script" uid="uid://ugxurbn6kyv3" path="res://scripts/Interactable_Random.gd" id="72_uxv2h"]
+[ext_resource type="Script" uid="uid://bymup841uavx4" path="res://scripts/inventory_item.gd" id="73_7pmg7"]
+[ext_resource type="Resource" uid="uid://xbt7mo81e3nc" path="res://Prefabs/Items/Recycled Can.tres" id="74_2vi86"]
+[ext_resource type="Resource" uid="uid://b7qmpkpojiduh" path="res://Prefabs/Items/Cars 2.tres" id="75_06krt"]
+[ext_resource type="Resource" uid="uid://cjc47baa6kst7" path="res://Prefabs/Items/Beans.tres" id="76_1lqcc"]
+[ext_resource type="Texture2D" uid="uid://xwq43vw7fwi0" path="res://sprites/machinery/trash can-Sheet.png" id="77_cqkdh"]
+[ext_resource type="Texture2D" uid="uid://db7a73khs5uki" path="res://sprites/env/kipling.png" id="78_5hif4"]
+[ext_resource type="Texture2D" uid="uid://cun6nls7i6euf" path="res://sprites/env/apple_bag.png" id="79_xu78r"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ur4j3"]
 rough = true
@@ -1114,6 +1129,213 @@ size = Vector2(59, 211)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxw66"]
 size = Vector2(100, 28)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i4yyk"]
+radius = 6.0
+height = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nughd"]
+atlas = ExtResource("67_j3r7l")
+region = Rect2(0, 0, 20, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l5rr"]
+atlas = ExtResource("67_j3r7l")
+region = Rect2(20, 0, 20, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iha0w"]
+atlas = ExtResource("67_j3r7l")
+region = Rect2(0, 30, 20, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dqjnu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nughd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l5rr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iha0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l5rr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iha0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l5rr")
+}],
+"loop": false,
+"name": &"Use",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nughd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7jxd"]
+atlas = ExtResource("69_gbxau")
+region = Rect2(100, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtyc4"]
+atlas = ExtResource("69_gbxau")
+region = Rect2(200, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucwm4"]
+atlas = ExtResource("69_gbxau")
+region = Rect2(300, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa32e"]
+atlas = ExtResource("69_gbxau")
+region = Rect2(0, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q0ob"]
+atlas = ExtResource("69_gbxau")
+region = Rect2(100, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slcqe"]
+atlas = ExtResource("69_gbxau")
+region = Rect2(200, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0u0j"]
+atlas = ExtResource("70_bfiuh")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sg7fa"]
+atlas = ExtResource("70_bfiuh")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05245"]
+atlas = ExtResource("70_bfiuh")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b6kht"]
+atlas = ExtResource("70_bfiuh")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45gbp"]
+atlas = ExtResource("70_bfiuh")
+region = Rect2(0, 100, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5ulx"]
+atlas = ExtResource("69_gbxau")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mogno"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7jxd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtyc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucwm4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa32e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q0ob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slcqe")
+}],
+"loop": false,
+"name": &"Use",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0u0j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sg7fa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05245")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b6kht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45gbp")
+}],
+"loop": true,
+"name": &"Using",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5ulx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g8pd"]
+atlas = ExtResource("77_cqkdh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnu7g"]
+atlas = ExtResource("77_cqkdh")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f7yp"]
+atlas = ExtResource("77_cqkdh")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fu3uo"]
+atlas = ExtResource("77_cqkdh")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2vm5"]
+atlas = ExtResource("77_cqkdh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iud71"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5g8pd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnu7g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1f7yp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fu3uo")
+}],
+"loop": false,
+"name": &"Use",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2vm5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wes6o"]
+size = Vector2(38, 13)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j3r7l"]
+radius = 0.9920645
+height = 4.126343
+
 [node name="world" type="Node2D" node_paths=PackedStringArray("bg_music", "ambient")]
 y_sort_enabled = true
 script = ExtResource("1_3aw6c")
@@ -1259,6 +1481,138 @@ texture = ExtResource("6_ad4ob")
 
 [node name="Forest2" type="Sprite2D" parent="Trees"]
 position = Vector2(532, -167)
+texture = ExtResource("6_ad4ob")
+
+[node name="Trees2" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Tree10" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(901, 257)
+
+[node name="Tree11" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(969, 286)
+
+[node name="Tree13" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1026, 320)
+
+[node name="Tree14" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1097, 292)
+
+[node name="Tree15" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1641, 306)
+
+[node name="Tree16" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1700, 246)
+
+[node name="Tree17" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1712, 306)
+
+[node name="Tree18" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1739, 171)
+
+[node name="Tree19" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1551, 308)
+
+[node name="Tree20" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1458, 337)
+
+[node name="Tree21" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1724, 46)
+
+[node name="Tree22" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1813, 23)
+
+[node name="Tree23" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1662, -1)
+
+[node name="Tree24" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1715, -45)
+
+[node name="Tree25" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1677, -104)
+
+[node name="Tree26" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1724, -238)
+
+[node name="Tree27" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1692, -295)
+
+[node name="Tree28" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1652, -318)
+
+[node name="Tree29" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1719, -366)
+
+[node name="Tree30" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1750, -315)
+
+[node name="Tree31" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1802, -264)
+
+[node name="Tree32" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1957, -273)
+
+[node name="Tree33" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1898, -286)
+
+[node name="Tree34" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1419, -391)
+
+[node name="Tree35" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1369, -361)
+
+[node name="Tree36" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(1399, -316)
+
+[node name="Tree37" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(662, -332)
+
+[node name="Tree38" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(779, -245)
+
+[node name="Tree39" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(824, -158)
+
+[node name="Tree40" parent="Trees2" instance=ExtResource("4_l83ky")]
+position = Vector2(776, -190)
+
+[node name="Forest2" type="Sprite2D" parent="Trees2"]
+position = Vector2(532, -167)
+texture = ExtResource("6_ad4ob")
+
+[node name="Forest4" type="Sprite2D" parent="Trees2"]
+z_index = -1
+position = Vector2(991, 478)
+texture = ExtResource("6_ad4ob")
+
+[node name="Forest5" type="Sprite2D" parent="Trees2"]
+z_index = -1
+position = Vector2(1414, 477)
+texture = ExtResource("6_ad4ob")
+
+[node name="Forest10" type="Sprite2D" parent="Trees2"]
+z_index = -1
+position = Vector2(1805, 472)
+texture = ExtResource("6_ad4ob")
+
+[node name="Forest6" type="Sprite2D" parent="Trees2"]
+z_index = -1
+position = Vector2(1943, 179)
+texture = ExtResource("6_ad4ob")
+
+[node name="Forest7" type="Sprite2D" parent="Trees2"]
+z_index = -1
+position = Vector2(1935, -116)
+texture = ExtResource("6_ad4ob")
+
+[node name="Forest8" type="Sprite2D" parent="Trees2"]
+z_index = -1
+position = Vector2(1936, -425)
+texture = ExtResource("6_ad4ob")
+
+[node name="Forest9" type="Sprite2D" parent="Trees2"]
+z_index = -1
+position = Vector2(628, -445)
 texture = ExtResource("6_ad4ob")
 
 [node name="Crowd" type="Node" parent="."]
@@ -2095,6 +2449,242 @@ volume_db = -6.963
 autoplay = true
 max_distance = 4096.0
 panning_strength = 0.0
+
+[node name="Water pump" type="CharacterBody2D" parent="."]
+y_sort_enabled = true
+position = Vector2(877, -257)
+script = ExtResource("65_m4arm")
+use_time = 0.5
+item_get = ExtResource("66_xu78r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Water pump"]
+z_index = 1
+position = Vector2(-2, 4)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_i4yyk")
+one_way_collision_margin = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Water pump"]
+y_sort_enabled = true
+position = Vector2(-2, 1)
+sprite_frames = SubResource("SpriteFrames_dqjnu")
+animation = &"Use"
+autoplay = "default"
+offset = Vector2(0, -7.505)
+
+[node name="Apple Tree" type="CharacterBody2D" parent="."]
+y_sort_enabled = true
+position = Vector2(1565, -257)
+script = ExtResource("65_m4arm")
+use_time = 3.0
+item_get = ExtResource("68_py84l")
+invis_player_while_using = true
+always_in_focus = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Apple Tree"]
+z_index = 1
+position = Vector2(5, 2)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_i4yyk")
+one_way_collision_margin = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Apple Tree"]
+y_sort_enabled = true
+position = Vector2(16, -3)
+sprite_frames = SubResource("SpriteFrames_mogno")
+animation = &"Use"
+autoplay = "default"
+offset = Vector2(0, -33)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Apple Tree"]
+stream = ExtResource("71_fqv0y")
+
+[node name="Apple Tree2" type="CharacterBody2D" parent="."]
+y_sort_enabled = true
+position = Vector2(1615, -248)
+script = ExtResource("65_m4arm")
+use_time = 3.0
+item_get = ExtResource("68_py84l")
+invis_player_while_using = true
+always_in_focus = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Apple Tree2"]
+z_index = 1
+position = Vector2(1, 4)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_i4yyk")
+one_way_collision_margin = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Apple Tree2"]
+y_sort_enabled = true
+position = Vector2(12, -1)
+sprite_frames = SubResource("SpriteFrames_mogno")
+animation = &"Use"
+autoplay = "default"
+offset = Vector2(0, -33)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Apple Tree2"]
+stream = ExtResource("71_fqv0y")
+
+[node name="Apple Tree3" type="CharacterBody2D" parent="."]
+y_sort_enabled = true
+position = Vector2(1633, -217)
+script = ExtResource("65_m4arm")
+use_time = 3.0
+item_get = ExtResource("68_py84l")
+invis_player_while_using = true
+always_in_focus = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Apple Tree3"]
+z_index = 1
+position = Vector2(1, 4)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_i4yyk")
+one_way_collision_margin = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Apple Tree3"]
+y_sort_enabled = true
+position = Vector2(12, -1)
+sprite_frames = SubResource("SpriteFrames_mogno")
+animation = &"Using"
+autoplay = "default"
+offset = Vector2(0, -33)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Apple Tree3"]
+stream = ExtResource("71_fqv0y")
+
+[node name="Trash Can2" type="RigidBody2D" parent="."]
+y_sort_enabled = true
+position = Vector2(1290, -1)
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("72_uxv2h")
+item_pool = Array[ExtResource("73_7pmg7")]([ExtResource("74_2vi86"), ExtResource("74_2vi86"), ExtResource("74_2vi86"), ExtResource("75_06krt"), ExtResource("76_1lqcc")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trash Can2"]
+z_index = 1
+position = Vector2(0, -6)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_i4yyk")
+one_way_collision_margin = 0.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Trash Can2"]
+y_sort_enabled = true
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_iud71")
+autoplay = "default"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["Interactable"]]
+y_sort_enabled = true
+position = Vector2(1520, 144)
+script = ExtResource("5_3beet")
+convo = "kipling"
+resource = ExtResource("40_kxw66")
+
+[node name="Kipling" type="Sprite2D" parent="StaticBody2D"]
+y_sort_enabled = true
+position = Vector2(2.5, -4.5)
+texture = ExtResource("78_5hif4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1.5, 6)
+shape = SubResource("RectangleShape2D_wes6o")
+
+[node name="Apple Sacs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Apple_bag" type="StaticBody2D" parent="Apple Sacs"]
+y_sort_enabled = true
+position = Vector2(1149, -311)
+script = ExtResource("37_t6rrq")
+item = ExtResource("68_py84l")
+quantity = 9
+inventory = ExtResource("3_n2c5f")
+use_time = 4.0
+fun_threshold = 124
+
+[node name="Sprite2D" type="Sprite2D" parent="Apple Sacs/Apple_bag"]
+y_sort_enabled = true
+position = Vector2(-3, -5)
+texture = ExtResource("79_xu78r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Apple Sacs/Apple_bag"]
+z_index = 1
+position = Vector2(-2.9999976, 5.999998)
+rotation = 1.5708
+scale = Vector2(5.04, 6.301)
+shape = SubResource("CapsuleShape2D_j3r7l")
+one_way_collision_margin = 0.0
+
+[node name="Apple_bag2" type="StaticBody2D" parent="Apple Sacs" groups=["Interactable"]]
+y_sort_enabled = true
+position = Vector2(1589, -235)
+script = ExtResource("37_t6rrq")
+item = ExtResource("68_py84l")
+quantity = 9
+inventory = ExtResource("3_n2c5f")
+use_time = 4.0
+fun_threshold = 2549
+
+[node name="Sprite2D" type="Sprite2D" parent="Apple Sacs/Apple_bag2"]
+y_sort_enabled = true
+position = Vector2(-3, -5)
+texture = ExtResource("79_xu78r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Apple Sacs/Apple_bag2"]
+z_index = 1
+position = Vector2(-2.9999976, 5.999998)
+rotation = 1.5708
+scale = Vector2(5.04, 6.301)
+shape = SubResource("CapsuleShape2D_j3r7l")
+one_way_collision_margin = 0.0
+
+[node name="Apple_bag3" type="StaticBody2D" parent="Apple Sacs"]
+y_sort_enabled = true
+position = Vector2(1585, 133)
+script = ExtResource("37_t6rrq")
+item = ExtResource("68_py84l")
+quantity = 9
+inventory = ExtResource("3_n2c5f")
+use_time = 4.0
+fun_threshold = 5075
+
+[node name="Sprite2D" type="Sprite2D" parent="Apple Sacs/Apple_bag3"]
+y_sort_enabled = true
+position = Vector2(-3, -5)
+texture = ExtResource("79_xu78r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Apple Sacs/Apple_bag3"]
+z_index = 1
+position = Vector2(-2.9999976, 5.999998)
+rotation = 1.5708
+scale = Vector2(5.04, 6.301)
+shape = SubResource("CapsuleShape2D_j3r7l")
+one_way_collision_margin = 0.0
+
+[node name="Apple_bag4" type="StaticBody2D" parent="Apple Sacs"]
+y_sort_enabled = true
+position = Vector2(1205, 261)
+script = ExtResource("37_t6rrq")
+item = ExtResource("68_py84l")
+quantity = 9
+inventory = ExtResource("3_n2c5f")
+use_time = 4.0
+fun_threshold = 7699
+
+[node name="Sprite2D" type="Sprite2D" parent="Apple Sacs/Apple_bag4"]
+y_sort_enabled = true
+position = Vector2(-3, -5)
+texture = ExtResource("79_xu78r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Apple Sacs/Apple_bag4"]
+z_index = 1
+position = Vector2(-2.9999976, 5.999998)
+rotation = 1.5708
+scale = Vector2(5.04, 6.301)
+shape = SubResource("CapsuleShape2D_j3r7l")
+one_way_collision_margin = 0.0
 
 [connection signal="pressed" from="CanvasLayer/InventoryButton" to="CanvasLayer/InventoryButton" method="_on_pressed"]
 

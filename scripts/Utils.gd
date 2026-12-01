@@ -16,6 +16,10 @@ func _exit_tree() -> void:
 	pressed.disconnect(_on_button_pressed)
 
 func _on_button_pressed() -> void:
+	if switch_to_scene == null:
+		Stats.end_card_intro()
+		return
+	
 	var tweens = [] ; for i in range(18): tweens.append(create_tween())
 	get_parent().get_parent().get_parent().get_node("TVSOUND").play()
 	# This animates the 'distortion_strength' parameter from 0.0 to 0.5 over 2 seconds
@@ -63,4 +67,5 @@ func _on_button_down() -> void:
 
 func _on_button_up() -> void:
 	self_modulate = Color.WHITE
-	mouse_blocked.mouse_filter = Control.MOUSE_FILTER_STOP
+	if mouse_blocked:
+		mouse_blocked.mouse_filter = Control.MOUSE_FILTER_STOP

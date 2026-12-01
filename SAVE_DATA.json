@@ -4,12 +4,15 @@
 		"2": "res://Scenes/Ch2_main.tscn"
 	},
 	"flags": {
-
+		"recipe_Cyanide": true
 	},
 	"fun_value": 77,
 	"inventory": {
-		"Apple": 3,
-		"Recycled Can": 3
+		"Cars 2 on dvd": 1,
+		"Cyanide": 3,
+		"Recycled Can": 1,
+		"Sparkling Water": 2,
+		"Water Bottle": 3
 	},
 	"spawn_point": 1
 }

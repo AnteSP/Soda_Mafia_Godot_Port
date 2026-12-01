@@ -19,7 +19,7 @@ else
 => END
 
 ~ kipling
-Kipling Park Monument[#tnoise=null]
+[br][center]Kipling Park Monument[/center][#tnoise=null]
 You: The fuck is that? A... Lizard?[#tnoise=DefaultMaleTypeNoise.wav]
 => END
 
@@ -42,15 +42,23 @@ Nazi: Do not look at me like zat, I am very self conscious
 
 ~ GG
 do Talker.face_player()
-GG: I'm going to discreetly give ya somethin', here[#tnoise=MafiaTypeNoise.wav]
+???: Listen here you little shit, I got a plan. We're gonna serve deez goofs somethin special[#tnoise=MafiaTypeNoise.wav]
+???: I'm gonna discreetly give ya somethin', here[#tnoise=MafiaTypeNoise.wav]
 do Stats.set_flag("recipe_Cyanide",true)
 do get_tree().create_timer(2.0).timeout
-GG: Poison those hoes[#tnoise=MafiaTypeNoise.wav]
+???: Come back to me once you've made chree of dose, and two otha normal drinks for you and me[#tnoise=MafiaTypeNoise.wav]
+???: Or drink one a' dose yourself for all I care[#tnoise=MafiaTypeNoise.wav]
 => END
 
 ~ GG_post_recipe
 do Talker.face_player()
-GG: Use that cyanide bruh[#tnoise=MafiaTypeNoise.wav]
+if Inv_UI.player_has_item("Cyanide",3) and Inv_UI.player_has_item("Sparkling Water",2)
+	???: You got da drinks? Took ya long enough[#tnoise=MafiaTypeNoise.wav]
+	???: Alright, now follow my lead, I'll show ya how it's done[#tnoise=MafiaTypeNoise.wav]
+	do get_tree().current_scene.find_child("Ch1_End_CS", true, false).start_cs()
+else
+	???: Come back to me once you've made three Cyanide, and two other normal drinks for you and me[#tnoise=MafiaTypeNoise.wav]
+	???: Or drink one a' dose yourself for all I care[#tnoise=MafiaTypeNoise.wav]
 => END
 
 ~ save

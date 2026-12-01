@@ -53,7 +53,7 @@ Your boss now apparently: ZILENCE!!![#tnoise=NaziTypeNoise.wav]
 do TalkerCS.do_movement("Ysort/GG","GPos1",90,false)
 ???: EY!!![#tnoise=MafiaTypeNoise.wav]
 ???: THE HELL IS THIS!? NAZIS?!
-???: My father killed nazis back in Italy. I thoughts you was all dead'
+???: My fatha killed nazis back in Italy. I thoughts you was all dead
 Nazi: You foolish Italian... You see, our hatred of minorities vas so strong it has brought us back from ze dead[#tnoise=NaziTypeNoise.wav]
 Nazi: NOW YOU VILL SERVE OUR EMPIRE!
 do TalkerCS.do_movement("Ysort/Nazi_top","Nazi_top_Pos2",50,false)
@@ -63,4 +63,110 @@ Nazi: and YOU vill serve us drinks
 Nazi: MEN! Our conquest of ZE WORLD commences
 do TalkerCS.do_movement("Ysort/GG","GPos2",70,false)
 ???: EY! I just realized, did you steal my soda machine you little shit!?[#tnoise=MafiaTypeNoise.wav]
+=> END
+
+~ cs3
+do stats.bg_music_change(-20,1,"NONE")
+...: Press Space[#tnoise=null]
+???: Gentlemen![#tnoise=MafiaTypeNoise.wav]
+???: I'd like to make a toast!
+???: I've had a change in heart, ya see. Me and my friend here have come to our senses, and realized dat we truly are inferior
+Nazi: Zat is VUNDERful to hear[#tnoise=NaziTypeNoise.wav]
+Nazi: I love it vhen ze vermon admit zat zey are nozing but human vaste
+???: Uh... Yeah! Cheers to dat![#tnoise=MafiaTypeNoise.wav]
+???: Drink up everybody!
+do TalkerCS.start_stop_CS(false)
+do TalkerCS.call_out("Nazis drink")
+do get_tree().create_timer(4.0).timeout
+Nazi: Hmm... Zis drink taste qvite strange... Conker Coola ist definitely better[#tnoise=NaziTypeNoise.wav]
+You: Gr...[#tnoise=DefaultMaleTypeNoise.wav]
+Nazi: Oh... [#tnoise=NaziTypeNoise.wav]
+Nazi: Mein stomach, it feels funny... 
+do TalkerCS.call_out("nazi_top dies")
+Nazi: AGH!...
+do TalkerCS.call_out("nazi_tank dies")
+Nazi: Hans!?- AAAAHHH
+Nazi: Oh veiner shnitzel
+do TalkerCS.call_out("nazi_bottom dies")
+do get_tree().create_timer(3.0).timeout
+do TalkerCS.do_movement("Ysort/GG","GPos1",20,true)
+???: And DAT's how ya do a job. Nice and clean[#tnoise=MafiaTypeNoise.wav]
+You: I... I just saw people die in front of me thats so fucked up[#tnoise=DefaultMaleTypeNoise.wav]
+???: What are ya? A pussy?[#tnoise=MafiaTypeNoise.wav]
+do TalkerCS.call_out("nazi_bottom survives")
+do stats.bg_music_change(0,2,"nazi_theme_remake.ogg")
+Nazi: *GASP![#tnoise=NaziTypeNoise.wav]
+Nazi: I... I.. Alive!...
+Nazi: HELP!
+do TalkerCS.do_movement("Ysort/GG","GPos2",40,false)
+do get_tree().create_timer(2.0).timeout
+???: Still kickin eh tough guy?[#tnoise=MafiaTypeNoise.wav]
+do TalkerCS.call_out("GG_stomp")
+do stats.bg_music_change(-20,1,"NONE")
+do get_tree().create_timer(1.0).timeout
+do TalkerCS.do_movement("Ysort/Player Actor","PPos1",50,false)
+do stats.bg_music_change(0,5,"1970s police.wav")
+You: Whoa! HEY! HEY! Stop! What are you doing!?[#tnoise=DefaultMaleTypeNoise.wav]
+do TalkerCS.call_out("_STOP_")
+do TalkerCS.do_movement("Ysort/GG","GPos1",70,false)
+???: IMMA SMASH YOUR HEAD IN TOO IF YOU KEEP WININ'[#tnoise=MafiaTypeNoise.wav]
+do TalkerCS.do_movement("Ysort/Cop1","CPos1",70,false)
+Cop: HANDS IN THE AIR! WHAT THE HELL IS GOING ON!?[#tnoise=MaleCopTypeNoise.wav]
+You: Oh thank god, the cops are here[#tnoise=DefaultMaleTypeNoise.wav]
+You: Yeah, these crazy nazis came out of nowhere. But we dealt with them officer, we saved New York City! Mhm
+Cop: Wait a minute...[#tnoise=MaleCopTypeNoise.wav]
+do TalkerCS.call_out("cop_surprise")
+Cop: You're...
+Cop: You're Gaba Goon!
+do Stats.card_intro("GabaGool")
+while Stats.card_loaded
+	do get_tree().create_timer(0.2).timeout
+You: Gaba what?[#tnoise=DefaultMaleTypeNoise.wav]
+Gaba Goon: Hm...[#tnoise=MafiaTypeNoise.wav]
+do TalkerCS.do_movement("Ysort/Cop1","CPos1",20,false)
+Cop: That man is from the mafia. Step back! He's killed- TORTURED dozens and even kidnapped children[#tnoise=MaleCopTypeNoise.wav]
+G.G: It's cause dose DAMN kids were stealin' my gabagool, NOBODY touches my gabagool[#tnoise=MafiaTypeNoise.wav]
+do TalkerCS.call_out("GG_shoot")
+Cop: Gaba Goon, you're under arrest for the murder of-[#tnoise=MaleCopTypeNoise.wav]
+do get_tree().create_timer(1.3).timeout
+do CamZoom.main_camera.child.start(4,15,1)
+You: ...[#tnoise=DefaultMaleTypeNoise.wav]
+do TalkerCS.do_movement("Ysort/GG","GPos3",20,false)
+You: W,What...
+do TalkerCS.call_out("GG_shoot_2")
+G.G: No witnesses...[#tnoise=MafiaTypeNoise.wav]
+do TalkerCS.do_movement("Ysort/Player Actor","PPos2",60,false,true)
+You: WAIT WAIT WAIT DON'T SHOOT! I- I, uh, I KNOW UNCLE TONY[#tnoise=DefaultMaleTypeNoise.wav]
+G.G: Wait what!? What do you know 'bout Uncle Tony[#tnoise=MafiaTypeNoise.wav]
+You: I'm, I'm his nephew[#tnoise=DefaultMaleTypeNoise.wav]
+G.G: No you fucking ain't... Wait...[#tnoise=MafiaTypeNoise.wav]
+do TalkerCS.do_movement("Ysort/GG","GPos4",30,false)
+G.G: ...
+G.G: Holy shit... You actually are
+do TalkerCS.do_movement("Ysort/GG","GPos3",50,false)
+G.G: Argh...
+do TalkerCS.do_movement("Ysort/GG","GPos2",50,false)
+G.G: More cops are comin'... My location here has been compromised SHIT... Hm...
+do TalkerCS.do_movement("Ysort/GG","GPos1",70,false)
+G.G: We're gettin' on a boat
+You: What? To where?[#tnoise=DefaultMaleTypeNoise.wav]
+G.G: I DON'T KNOW. We're takin' da first mafia controlled ship outta dis fuck fest YOU got me in[#tnoise=MafiaTypeNoise.wav]
+do TalkerCS.do_movement("Ysort/GG","GPos5",70,false)
+do TalkerCS.do_movement("Ysort/Player Actor","PPos3",60,false)
+G.G: COME ON! Uncle Tony'll help me knowin' I saved your sorry ass
+do TalkerCS.do_movement("Ysort/GG","GPos6",70,false)
+do TalkerCS.do_movement("Ysort/Player Actor","PPos2",60,false)
+You: ... Uh...[#tnoise=DefaultMaleTypeNoise.wav]
+You: Am I really about to do this?
+do TalkerCS.do_movement("Ysort/Player Actor","PPos4",60,true)
+You: ...
+do TalkerCS.call_out("soda_machine_gone")
+do item_Get_Anim.start_anim_raw("Soda Machine",load("res://sprites/machinery/soda_atlas.tres"))
+do get_tree().create_timer(1).timeout
+do TalkerCS.do_movement("Ysort/Player Actor","PPos5",60,true)
+do get_tree().create_timer(0.5).timeout
+do TalkerCS.do_movement("Ysort/Player Actor","GPos6",60,true)
+You: ...
+do TalkerCS.do_movement("Ysort/Cop2","CPos3",190,true)
+Cop#2: Officer Lloyd![#tnoise=MaleCopTypeNoise.wav]
 => END

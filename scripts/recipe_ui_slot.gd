@@ -25,6 +25,8 @@ func update(current_UI: Rec_UI):
 			ingredients[i].texture = ingredients_items[i].texture
 			if ingredients_items[i].name == last_item:
 				item_repeats += 1
+			else:
+				item_repeats = 0
 			if Inv_UI.player_has_item(ingredients_items[i].name,item_repeats+1):
 				ingredients[i].modulate = Color.WHITE
 				ingredients[i].tooltip_text = ingredients_items[i].name

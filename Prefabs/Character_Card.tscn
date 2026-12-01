@@ -1,0 +1,321 @@
+[gd_scene load_steps=11 format=3 uid="uid://c176y3jolkc4t"]
+
+[ext_resource type="Texture2D" uid="uid://cn657i7s8xiyp" path="res://sprites/cards/Uncle Tony.png" id="1_n6mg6"]
+[ext_resource type="Texture2D" uid="uid://05ilhot78ach" path="res://Square.png" id="1_qciqy"]
+[ext_resource type="AudioStream" uid="uid://cwo4gdi516c64" path="res://sound/impact.wav" id="2_5yyps"]
+[ext_resource type="FontFile" uid="uid://bqswrwoxq6kq4" path="res://Misc/oregon-bound.otf" id="3_l4ydl"]
+[ext_resource type="Texture2D" uid="uid://b1fcyani76hpo" path="res://sprites/UI/play 1.png" id="4_c0tfx"]
+[ext_resource type="Script" uid="uid://db240uog5wl2q" path="res://scripts/Utils.gd" id="5_ste3s"]
+
+[sub_resource type="Animation" id="Animation_1ktiw"]
+resource_name = "Card"
+length = 5.0
+
+[sub_resource type="Animation" id="Animation_n6mg6"]
+resource_name = "Card2D"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.8, 1.3, 1.5, 1.7333333, 2.5014465, 2.7),
+"transitions": PackedFloat32Array(1, 3.4822016, 1, 3.8637445, 3.605001, 0.5, 1),
+"update": 0,
+"values": [Vector2(500, 333), Vector2(1000, 15), Vector2(500, 200), Vector2(400, 400), Vector2(500, 322.18), Vector2(500, 322.18), Vector2(250, 322.18)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.7333333, 2.1, 2.2333333, 2.5014465, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 0.5),
+"update": 0,
+"values": [-6.283185307179586, -0.2844886680750759, -0.2844886680750759, -0.05235987755982989, -0.05235987755982989, 0.03490658503988659]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.5, 1.7333333, 2.1, 2.2333333),
+"transitions": PackedFloat32Array(1, 1, 1, 0.20306315, 0.13397174, 0.041234583),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(3.513, 3.513), Vector2(1.953, 1.953), Vector2(10, 10), Vector2(16, 16), Vector2(9, 9)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/Sprite2D:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.8, 0.801, 1.5, 1.5001, 1.7333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5690509975429023, 1.5690509975429023, -1.5690509975429023, 1.5690509975429023, -1.5690509975429023, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimationPlayer/Sprite2D:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.5),
+"transitions": PackedFloat32Array(1000000, 1000000, 1000000),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AnimationPlayer/AudioStreamPlayer")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AnimationPlayer/Back:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(2.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AnimationPlayer/Back:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(2.5, 2.7),
+"transitions": PackedFloat32Array(0.4, 1),
+"update": 0,
+"values": [Vector2(500, 322.33792), Vector2(900, 322.338)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AnimationPlayer/Back:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(2.5, 2.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.05235988, 0.05235987755982989]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("AnimationPlayer/Play:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(3.9333334),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_qciqy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(567, 333)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.78125, 2.5468752)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/Sprite2D:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/Sprite2D:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimationPlayer/Sprite2D:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AnimationPlayer/Back:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("AnimationPlayer/Back:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(500, 322.33792)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AnimationPlayer/Back:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.05235988]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AnimationPlayer/Play:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n6mg6"]
+_data = {
+&"Card": SubResource("Animation_1ktiw"),
+&"Card2D": SubResource("Animation_n6mg6"),
+&"RESET": SubResource("Animation_qciqy")
+}
+
+[node name="Character_Card" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_n6mg6")
+}
+autoplay = "Card2D"
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimationPlayer"]
+position = Vector2(567, 333)
+scale = Vector2(2.78125, 2.5468752)
+texture = ExtResource("1_n6mg6")
+
+[node name="Back" type="Sprite2D" parent="AnimationPlayer"]
+visible = false
+self_modulate = Color(0, 0, 0, 1)
+z_index = -1
+position = Vector2(500, 322.33792)
+rotation = -0.05235988
+scale = Vector2(7.0314465, 9.845003)
+texture = ExtResource("1_qciqy")
+
+[node name="GabaGool" type="RichTextLabel" parent="AnimationPlayer/Back"]
+visible = false
+offset_left = -31.569712
+offset_top = -31.627897
+offset_right = 317.39923
+offset_bottom = 320.52527
+scale = Vector2(0.18, 0.18)
+theme_override_fonts/normal_font = ExtResource("3_l4ydl")
+theme_override_font_sizes/normal_font_size = 16
+text = "Gaba Goon - Mafia UnderBoss
+
+A sadist. He's in the mafia cause he loves what he does. He is infamous in the crime world for his cruelty. Some believe he is the devil himself as his early life is obscured in mystery. It would appear that anyone he knew when he was younger either isn't around anymore or too afraid to talk"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="AnimationPlayer"]
+visible = false
+offset_left = 516.0
+offset_top = 538.0
+offset_right = 596.0
+offset_bottom = 618.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+tooltip_text = "Continue Cutscene"
+icon = ExtResource("4_c0tfx")
+flat = true
+expand_icon = true
+script = ExtResource("5_ste3s")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AnimationPlayer"]
+stream = ExtResource("2_5yyps")
+
+[connection signal="button_down" from="AnimationPlayer/Play" to="AnimationPlayer/Play" method="_on_button_down"]
+[connection signal="button_up" from="AnimationPlayer/Play" to="AnimationPlayer/Play" method="_on_button_up"]
+[connection signal="mouse_entered" from="AnimationPlayer/Play" to="AnimationPlayer/Play" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="AnimationPlayer/Play" to="AnimationPlayer/Play" method="_on_mouse_exited"]

@@ -15,7 +15,9 @@ class_name Interactable
 var use_len: float = 0
 
 static func fun_threshold_to_true_value(fun_t: int) -> bool:
-	if fun_t < 9999:#MIN-MAX
+	if fun_t == 0:
+		return true
+	elif fun_t < 9999:#MIN-MAX
 		var max_val = fun_t%100
 		@warning_ignore("integer_division")
 		var min_val = fun_t/100
@@ -26,7 +28,7 @@ static func fun_threshold_to_true_value(fun_t: int) -> bool:
 		if fun_t < 100:#only max YY
 			max_val = fun_t
 			min_val = 0
-		return stats.fun_value > min_val and stats.fun_value < max_val
+		return stats.fun_value >= min_val and stats.fun_value <= max_val
 	elif fun_t == 11111:#ODD
 		return stats.fun_value%2 == 1
 	elif fun_t == 22222:#EVEN

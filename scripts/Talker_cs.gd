@@ -46,15 +46,18 @@ static func is_cutscene_happening():
 	return current == null
 
 static func call_out(anim= ""):
+	if anim == "_STOP_":
+		current.stop(true)
+		return
 	if anim != "":
 		current.play(anim)
 
-static func do_movement(actor="",posi="",new_speed: float = 100,do_stopping: bool = false):
+static func do_movement(actor="",posi="",new_speed: float = 100,do_stopping: bool = false,reverse: bool = false):
 	var actor_node = current.get_node(actor)
 	if actor_node is NPC_Movement:
 		if do_stopping:
 			stopping_movers.append(actor_node)
-		actor_node.set_target(current.get_node("Positions/" + posi).get_path(),new_speed )
+		actor_node.set_target(current.get_node("Positions/" + posi).get_path(),new_speed,reverse)
 		if DialogueManagerExampleBalloon.doing_force_finish:
 			await current.get_tree().create_timer(0.05).timeout
 			actor_node.position = current.get_node("Positions/" + posi).position
@@ -164,6 +167,7 @@ func pack_up():
 	$Camera2D.process_mode = Node.PROCESS_MODE_DISABLED
 	$Camera2D.visible = false
 	return_to_cam.make_current()
+	stopping_movers.clear()
 	if end_with_scene:
 		stats.start_scene_on_transition = true
 		get_tree().change_scene_to_packed(end_with_scene)
