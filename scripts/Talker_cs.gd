@@ -9,7 +9,6 @@ class_name TalkerCS
 @export var disable_on_start: Array[Node]
 @export var enable_on_start: Array[Node]
 @export var CS_tnoise: AudioStreamPlayer
-@export var transition: Node
 @export var end_with_scene: PackedScene = null
 var stopping = false
 static var current: TalkerCS = null
@@ -51,6 +50,15 @@ static func call_out(anim= ""):
 		return
 	if anim != "":
 		current.play(anim)
+
+static func change_cam_pos(posi="",over_time=1):
+	var targ_pos = current.get_node("Positions/" + posi).position
+	var cam = current.get_node("Camera2D")
+	if over_time == 0:
+		cam.position = targ_pos
+		cam.set_camera_centre(targ_pos)
+	else:
+		cam.gradually_set_camera_centre(targ_pos,over_time)
 
 static func do_movement(actor="",posi="",new_speed: float = 100,do_stopping: bool = false,reverse: bool = false):
 	var actor_node = current.get_node(actor)

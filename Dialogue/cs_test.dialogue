@@ -65,7 +65,7 @@ do TalkerCS.do_movement("Ysort/GG","GPos2",70,false)
 ???: EY! I just realized, did you steal my soda machine you little shit!?[#tnoise=MafiaTypeNoise.wav]
 => END
 
-~ cs3
+~ cs34
 do stats.bg_music_change(-20,1,"NONE")
 ...: Press Space[#tnoise=null]
 ???: Gentlemen![#tnoise=MafiaTypeNoise.wav]
@@ -168,5 +168,51 @@ do get_tree().create_timer(0.5).timeout
 do TalkerCS.do_movement("Ysort/Player Actor","GPos6",60,true)
 You: ...
 do TalkerCS.do_movement("Ysort/Cop2","CPos3",190,true)
+~ cs3
 Cop#2: Officer Lloyd![#tnoise=MaleCopTypeNoise.wav]
+do Transition.set_custom_text("Hours later...")
+do Transition.start_cuscene()
+do get_tree().create_timer(1).timeout
+do CamZoom.main_camera.child.set_sway(15,1.5)
+do CamZoom.main_camera.child.start_sway()
+do TalkerCS.change_cam_pos("CamPos2",0)
+do stats.ambient_music_change(-3,2,"waves.wav")
+... [#tnoise=null]
+You: ugh... Why do I feel so awful... Oh, right, I'm hungover... where am I...[#tnoise=DefaultMaleTypeNoise.wav]
+...[#tnoise=null]
+G.G: finally awake[#tnoise=MafiaTypeNoise.wav]
+You: Wha-...[#tnoise=DefaultMaleTypeNoise.wav]
+You: Wait... You're... You...
+G.G: Tch, you even remember last night? Or was you too drunk?[#tnoise=MafiaTypeNoise.wav]
+You: ...[#tnoise=DefaultMaleTypeNoise.wav]
+You: No, that, that can't have been real... Haha, I musta been really drunk, I remember there were nazis... And... The mafia, and a cop was shot
+G.G: Dat all happened[#tnoise=MafiaTypeNoise.wav]
+You: N,No... Haha, you're... You're messing with me[#tnoise=DefaultMaleTypeNoise.wav]
+G.G: Uh huh, yeah fuck it I am messin' witchu, whateva[#tnoise=MafiaTypeNoise.wav]
+G.G: Just gotta sit your ass down and don't botha me in dis shippin' containa for a few days, den I give ya to Uncle Ton', and we're done here
+You: ...[#tnoise=DefaultMaleTypeNoise.wav]
+You: This, this doesn't make any sense, what the hell would nazis be doing in a random park in New York City!?
+G.G: Honestly, no clue, didn't make no sense to me neither. But I don't care[#tnoise=MafiaTypeNoise.wav]
+You: And you... You killed a cop?...[#tnoise=DefaultMaleTypeNoise.wav]
+G.G: Do we have a fuckin problem!?[#tnoise=MafiaTypeNoise.wav]
+You: No! No! No, I'm sorry[#tnoise=DefaultMaleTypeNoise.wav]
+G.G: Bahaha! Kid, are you shcared o' me[#tnoise=MafiaTypeNoise.wav]
+do Stats.start_card_decision("Ch1-GGQuestion")
+while Stats.dec_loaded
+	do get_tree().create_timer(0.2).timeout
+if Stats.get_decision("Ch1-GGQuestion")==1:
+	You: Yes, I am scared of you[#tnoise=DefaultMaleTypeNoise.wav]
+	G.G: WAHAHA! Well you're a coward den... I have no respect for cowards...[#tnoise=MafiaTypeNoise.wav]
+	G.G: I've killed plenty o' cowards. You're all pathetic
+	You: ...[#tnoise=DefaultMaleTypeNoise.wav]
+	G.G: ...[#tnoise=MafiaTypeNoise.wav]
+	You: (how the hell did I get in this situation...)[#tnoise=null]
+	You: (I shouldn't be a coward... There's more important things I need to worry about...)
+elif Stats.get_decision("Ch1-GGQuestion")==2:
+	You: No, I'm not scared of you[#tnoise=DefaultMaleTypeNoise.wav]
+	G.G: Ohh yeah for sure, real tough guy huh?[#tnoise=MafiaTypeNoise.wav]
+	G.G: I've killed a lot o' people who tought dey shouldn't be afraid o' me
+	You: ...[#tnoise=DefaultMaleTypeNoise.wav]
+	You: Well I just have a lot more important things to worry about I guess
+You: (I'm coming for you, [bgcolor=red]brother[/bgcolor]...)[#tnoise=null]
 => END

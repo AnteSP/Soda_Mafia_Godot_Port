@@ -14,10 +14,22 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	pressed.disconnect(_on_button_pressed)
-
+#set_decision(label: String,value: int)
 func _on_button_pressed() -> void:
+	if name == "1" || name == "2":
+		get_parent().get_node("1").disabled = true
+		get_parent().get_node("2").disabled = true
+		get_parent().get_node("AnimationPlayer").play("Take_" + name)
+		Stats.set_decision(get_children().filter(func(c): return c.visible).front().name,name.to_int())
+		await get_tree().create_timer(2).timeout
+		Stats.end_card_decision()
+		return
 	if switch_to_scene == null:
 		Stats.end_card_intro()
+		return
+	if get_tree().current_scene.name != "main menu":
+		print("GOT: " + get_tree().current_scene.name)
+		get_tree().change_scene_to_packed(switch_to_scene)
 		return
 	
 	var tweens = [] ; for i in range(18): tweens.append(create_tween())

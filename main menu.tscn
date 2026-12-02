@@ -165,7 +165,7 @@ shader = ExtResource("5_iv0vr")
 shader_parameter/distortion_strength = 0.0
 shader_parameter/zoom = 1.0
 
-[node name="Node2D" type="Node2D"]
+[node name="main menu" type="Node2D"]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 follow_viewport_enabled = true

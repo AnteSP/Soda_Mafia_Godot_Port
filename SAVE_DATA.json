@@ -3,16 +3,19 @@
 		"1": "res://Scenes/Ch1.tscn",
 		"2": "res://Scenes/Ch2_main.tscn"
 	},
+	"decisions": {
+		"Ch1-GGQuestion": 1
+	},
 	"flags": {
 		"recipe_Cyanide": true
 	},
 	"fun_value": 77,
 	"inventory": {
-		"Cars 2 on dvd": 1,
+		"Beans": 2,
+		"Cars 2 on dvd": 3,
 		"Cyanide": 3,
-		"Recycled Can": 1,
 		"Sparkling Water": 2,
-		"Water Bottle": 3
+		"Water Bottle": 1
 	},
 	"spawn_point": 1
 }

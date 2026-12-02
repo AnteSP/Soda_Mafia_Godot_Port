@@ -26,6 +26,12 @@ func _ready() -> void:
 func set_camera_centre(new_cam_centre: Vector2):
 	cam_centre = new_cam_centre
 
+func gradually_set_camera_centre(new_cam_centre: Vector2,overtime = 1):
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(self, "global_position", new_cam_centre, overtime)
+
 func _input(event):
 	if event is InputEventMouseButton:
 		# Zoom in/out with mouse wheel

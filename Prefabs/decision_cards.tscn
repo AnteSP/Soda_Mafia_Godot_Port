@@ -1,0 +1,278 @@
+[gd_scene load_steps=9 format=3 uid="uid://bi1jivmj58es2"]
+
+[ext_resource type="Texture2D" uid="uid://drgrv1xqc040a" path="res://images/Blank white canvas.png" id="1_w5y7e"]
+[ext_resource type="Script" uid="uid://db240uog5wl2q" path="res://scripts/Utils.gd" id="2_bjugt"]
+[ext_resource type="FontFile" uid="uid://bqswrwoxq6kq4" path="res://Misc/oregon-bound.otf" id="3_bjugt"]
+
+[sub_resource type="Animation" id="Animation_bjugt"]
+resource_name = "deal_cards"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6666666),
+"transitions": PackedFloat32Array(0.20306318, 0.1961461),
+"update": 0,
+"values": [Vector2(400, -800), Vector2(77, 48)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5333333),
+"transitions": PackedFloat32Array(0.2, 0.2500003),
+"update": 0,
+"values": [Vector2(400, -800), Vector2(650, 48)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5333333),
+"transitions": PackedFloat32Array(0.3, 0.2),
+"update": 0,
+"values": [0.0, -0.0942477796076934]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.6666666),
+"transitions": PackedFloat32Array(0.3, 0.2),
+"update": 0,
+"values": [0.0, 0.0942477796076934]
+}
+
+[sub_resource type="Animation" id="Animation_j4vtc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(77, 48)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("1:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_4v4pp"]
+resource_name = "Take_1"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(0.1961461, 0.20306318),
+"update": 0,
+"values": [Vector2(77, 48), Vector2(100, 800)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.6333333),
+"transitions": PackedFloat32Array(0.2500003, 0.2),
+"update": 0,
+"values": [Vector2(650, 48), Vector2(400, -800)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(0.2, 0.3),
+"update": 0,
+"values": [-0.0942477796076934, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.6333333),
+"transitions": PackedFloat32Array(0.2, 0.3),
+"update": 0,
+"values": [0.0942477796076934, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_na4ba"]
+resource_name = "Take_2"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(0.1961461, 0.20306318),
+"update": 0,
+"values": [Vector2(77, 48), Vector2(400, -800)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.6333333),
+"transitions": PackedFloat32Array(0.2500003, 0.2),
+"update": 0,
+"values": [Vector2(650, 48), Vector2(700, 800)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(0.2, 0.3),
+"update": 0,
+"values": [-0.0942477796076934, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("2:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.6333333),
+"transitions": PackedFloat32Array(0.2, 0.3),
+"update": 0,
+"values": [0.0942477796076934, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4v4pp"]
+_data = {
+&"RESET": SubResource("Animation_j4vtc"),
+&"Take_1": SubResource("Animation_4v4pp"),
+&"Take_2": SubResource("Animation_na4ba"),
+&"deal_cards": SubResource("Animation_bjugt")
+}
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="1" type="Button" parent="."]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 48.0
+offset_right = 482.99768
+offset_bottom = 614.0021
+size_flags_horizontal = 0
+size_flags_vertical = 4
+icon = ExtResource("1_w5y7e")
+flat = true
+expand_icon = true
+script = ExtResource("2_bjugt")
+
+[node name="Ch1-GGQuestion" type="RichTextLabel" parent="1"]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 420.0
+offset_bottom = 561.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_bjugt")
+theme_override_font_sizes/normal_font_size = 48
+text = "Yes, im 
+scared of you"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 699.9952
+offset_top = 799.9277
+offset_right = 1105.9952
+offset_bottom = 1365.9282
+size_flags_horizontal = 0
+size_flags_vertical = 4
+icon = ExtResource("1_w5y7e")
+flat = true
+expand_icon = true
+script = ExtResource("2_bjugt")
+
+[node name="Ch1-GGQuestion" type="RichTextLabel" parent="2"]
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 420.0
+offset_bottom = 561.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_bjugt")
+theme_override_font_sizes/normal_font_size = 48
+text = "No, I'm not scared of you"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4v4pp")
+}
+autoplay = "deal_cards"
+
+[connection signal="button_down" from="1" to="1" method="_on_button_down"]
+[connection signal="button_up" from="1" to="1" method="_on_button_up"]
+[connection signal="mouse_entered" from="1" to="1" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="1" to="1" method="_on_mouse_exited"]
+[connection signal="button_down" from="2" to="2" method="_on_button_down"]
+[connection signal="button_up" from="2" to="2" method="_on_button_up"]
+[connection signal="mouse_entered" from="2" to="2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="2" to="2" method="_on_mouse_exited"]

@@ -9,6 +9,7 @@ static var current
 @export var inventory: Inv
 static var start_scene_on_transition: bool = false
 static var flags = {}#JSON object
+static var decisions = {}
 static var cur_scene: Dictionary[int,String] = {}#ch number : tscn file under res://Scenes/
 static var spawn_point: int = 1#not fully implemented
 static var fun_value: int = -1
@@ -42,16 +43,26 @@ func bg_music_change(to: float, period: float, new_track: String = "") -> void:
 	create_tween().tween_property(current.bg_music, "volume_db", to, period)
 	pass
 
-func ambient_music_change(to: float, period: float) -> void:
+func ambient_music_change(to: float, period: float, new_track: String = "") -> void:
+	if new_track == "NONE":
+		current.ambient.stream = null
+	elif new_track != "":
+		current.ambient.stream = load("res://sound/" + new_track)
+		current.ambient.play()
 	create_tween().tween_property(current.ambient, "volume_db", to, period)
 	pass
 
-static func set_flag(label: String,value):
+static func set_flag(label: String,value: bool):
 	var before_value = flags.get(label)
 	flags.set(label,value)
 	find_nodes_with_meta(current.get_tree().root, label,value)
 	if not before_value and label.begins_with("recipe_"):
 		item_Get_Anim.start_anim(null,"new recipe (" + label.substr(7) + ")")
+static func set_decision(label: String,value: int):
+	decisions.set(label,value)
+	find_nodes_with_meta(current.get_tree().root, label+str(value),true)
+static func get_decision(label: String):
+	return decisions.get(label)
 
 const SAVE_PATH = "res://SAVE_DATA.json"
 static func save_game():
@@ -61,10 +72,12 @@ static func save_game():
 	var save_data = {
 		"cur_scene": cur_scene,
 		"spawn_point": spawn_point,
-		"inventory": current.inventory.get_item_list(),
 		"flags": flags,
+		"decisions":decisions,
 		"fun_value":fun_value
 	}
+	if current and current.inventory:
+		save_data.set("inventory",current.inventory.get_item_list())
 
 	#file.store_string(JSON.stringify(save_data, "\t"))
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -106,6 +119,8 @@ static func load_game():
 	flags = save_data.get("flags", {})
 	for f in flags:
 		find_nodes_with_meta(current.get_tree().root, f,flags[f])
+	for d in decisions:
+		find_nodes_with_meta(current.get_tree().root, d+str(flags[d]),true)
 	fun_value = save_data.get("fun_value", {})
 	#GameState.inventory = save_data.get("inventory", {})
 	#GameState.flags = save_data.get("flags", {})
@@ -145,3 +160,17 @@ static func end_card_intro():
 	card_instance.free()
 	card_instance = null
 	card_loaded = false
+	
+static var dec_scene = preload("res://Prefabs/decision_cards.tscn")
+static var dec_instance = null
+static var dec_loaded: bool = false
+static func start_card_decision(DecisionID: String):
+	dec_instance = dec_scene.instantiate()
+	dec_instance.get_node("1/" +  DecisionID).visible = true
+	dec_instance.get_node("2/" +  DecisionID).visible = true
+	current.get_node("CanvasLayer").add_child(dec_instance)
+	dec_loaded = true
+static func end_card_decision():
+	dec_instance.free()
+	dec_instance = null
+	dec_loaded = false
