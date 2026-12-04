@@ -17,5 +17,8 @@
 		"Sparkling Water": 2,
 		"Water Bottle": 1
 	},
-	"spawn_point": 1
+	"spawn_point": 1,
+	"time":64,
+	"last_complete_ch":0,
+	"friendship": {}
 }

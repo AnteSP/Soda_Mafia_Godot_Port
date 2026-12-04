@@ -20,7 +20,8 @@ func _on_button_pressed() -> void:
 		get_parent().get_node("1").disabled = true
 		get_parent().get_node("2").disabled = true
 		get_parent().get_node("AnimationPlayer").play("Take_" + name)
-		Stats.set_decision(get_children().filter(func(c): return c.visible).front().name,name.to_int())
+		var label = get_children().filter(func(c): return c.visible).front()
+		Stats.set_decision(label.name,name.to_int())
 		await get_tree().create_timer(2).timeout
 		Stats.end_card_decision()
 		return

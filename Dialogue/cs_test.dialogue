@@ -215,4 +215,7 @@ elif Stats.get_decision("Ch1-GGQuestion")==2:
 	You: ...[#tnoise=DefaultMaleTypeNoise.wav]
 	You: Well I just have a lot more important things to worry about I guess
 You: (I'm coming for you, [bgcolor=red]brother[/bgcolor]...)[#tnoise=null]
+do Stats.start_end_card()
+while true:
+	do get_tree().create_timer(5).timeout
 => END

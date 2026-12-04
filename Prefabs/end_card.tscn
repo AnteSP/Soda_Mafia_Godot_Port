@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://8psbrt4krs21"]
+[gd_scene load_steps=8 format=3 uid="uid://8psbrt4krs21"]
 
+[ext_resource type="Script" uid="uid://dgql8urs3hns1" path="res://scripts/end_card.gd" id="1_0tlxa"]
 [ext_resource type="FontFile" uid="uid://bqswrwoxq6kq4" path="res://Misc/oregon-bound.otf" id="1_bb4m4"]
 [ext_resource type="Texture2D" uid="uid://b1fcyani76hpo" path="res://sprites/UI/play 1.png" id="2_hk243"]
 [ext_resource type="Texture2D" uid="uid://ox551fu321l3" path="res://sprites/UI/play 2.png" id="2_t1duq"]
 [ext_resource type="Script" uid="uid://db240uog5wl2q" path="res://scripts/Utils.gd" id="3_t1duq"]
 [ext_resource type="PackedScene" uid="uid://dqhym4kq6vyim" path="res://main menu.tscn" id="4_a6sm7"]
+[ext_resource type="AudioStream" uid="uid://bqqcys8vxtxaf" path="res://sound/Item1 Quiet.ogg" id="7_r4pcy"]
 
 [node name="End_Card" type="Control"]
 layout_mode = 3
@@ -13,6 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_0tlxa")
 
 [node name="Back" type="ColorRect" parent="."]
 layout_mode = 0
@@ -23,6 +26,7 @@ offset_bottom = 519.0
 color = Color(0.97936124, 0.41881484, 3.85046e-07, 1)
 
 [node name="END OF CH" type="RichTextLabel" parent="Back"]
+visible = false
 layout_mode = 0
 offset_right = 918.0
 offset_bottom = 72.0
@@ -33,6 +37,7 @@ text = "END OF CHAPTER 1"
 horizontal_alignment = 1
 
 [node name="freeplay" type="RichTextLabel" parent="Back"]
+visible = false
 layout_mode = 0
 offset_left = 2.0
 offset_top = 58.0
@@ -54,6 +59,7 @@ offset_bottom = 208.0
 color = Color(0, 0, 0, 0.3019608)
 
 [node name="Friendship1" type="RichTextLabel" parent="Back/Relationship Back"]
+visible = false
 layout_mode = 0
 offset_left = 5.0
 offset_top = 7.0
@@ -66,6 +72,7 @@ text = "Mafia Respect: -2"
 horizontal_alignment = 1
 
 [node name="Friendship2" type="RichTextLabel" parent="Back/Relationship Back"]
+visible = false
 layout_mode = 0
 offset_left = 5.0
 offset_top = 59.0
@@ -86,6 +93,7 @@ offset_bottom = 479.0
 color = Color(0, 0, 0, 0.3019608)
 
 [node name="Decision1" type="RichTextLabel" parent="Back/Relationship Back2"]
+visible = false
 layout_mode = 0
 offset_left = 8.0
 offset_top = 5.0
@@ -97,6 +105,7 @@ theme_override_font_sizes/normal_font_size = 40
 text = "*[Decision not found]"
 
 [node name="Decision2" type="RichTextLabel" parent="Back/Relationship Back2"]
+visible = false
 layout_mode = 0
 offset_left = 8.0
 offset_top = 51.0
@@ -108,6 +117,7 @@ theme_override_font_sizes/normal_font_size = 40
 text = "*[Decision not found]"
 
 [node name="Decision3" type="RichTextLabel" parent="Back/Relationship Back2"]
+visible = false
 layout_mode = 0
 offset_left = 8.0
 offset_top = 99.0
@@ -119,10 +129,11 @@ theme_override_font_sizes/normal_font_size = 40
 text = "*[Decision not found]"
 
 [node name="Time" type="RichTextLabel" parent="Back"]
+visible = false
 layout_mode = 0
 offset_left = 6.0
 offset_top = 217.0
-offset_right = 467.0
+offset_right = 895.0
 offset_bottom = 272.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("1_bb4m4")
@@ -130,6 +141,7 @@ theme_override_font_sizes/normal_font_size = 40
 text = "Time: 00:00"
 
 [node name="Big Secret" type="RichTextLabel" parent="Back"]
+visible = false
 layout_mode = 0
 offset_left = 17.0
 offset_top = 263.0
@@ -177,6 +189,13 @@ icon = ExtResource("2_hk243")
 flat = true
 expand_icon = true
 script = ExtResource("3_t1duq")
+
+[node name="Click" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_r4pcy")
+
+[node name="TimerAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_r4pcy")
+pitch_scale = 2.08
 
 [connection signal="button_down" from="main menu" to="main menu" method="_on_button_down"]
 [connection signal="button_up" from="main menu" to="main menu" method="_on_button_up"]

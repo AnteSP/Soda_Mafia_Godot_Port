@@ -3,16 +3,19 @@ extends Node
 #use this for static shit. stats keyword is for autoload singleton
 class_name Stats
 
-static var current
+static var current: Stats
 @export var bg_music: AudioStreamPlayer2D
 @export var ambient: AudioStreamPlayer2D
 @export var inventory: Inv
 static var start_scene_on_transition: bool = false
 static var flags = {}#JSON object
 static var decisions = {}
+static var friendship: Dictionary[String,int] = {}
 static var cur_scene: Dictionary[int,String] = {}#ch number : tscn file under res://Scenes/
 static var spawn_point: int = 1#not fully implemented
 static var fun_value: int = -1
+static var time_elapsed: float = 0
+static var last_complete_ch: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,6 +27,9 @@ func _ready() -> void:
 	load_game()
 	if fun_value == -1:
 		fun_value = randi_range(1, 99)
+
+func _process(delta: float) -> void:
+	if is_same(self,current): time_elapsed += delta
 
 func get_ch_num():
 	var scene_f = get_tree().current_scene.scene_file_path
@@ -58,11 +64,16 @@ static func set_flag(label: String,value: bool):
 	find_nodes_with_meta(current.get_tree().root, label,value)
 	if not before_value and label.begins_with("recipe_"):
 		item_Get_Anim.start_anim(null,"new recipe (" + label.substr(7) + ")")
-static func set_decision(label: String,value: int):
+static func set_decision(label: String,value: int,f_change: Dictionary[String,int]={}):
 	decisions.set(label,value)
+	for e in f_change:
+		if friendship.has(e): friendship.set(e,f_change[e]+friendship[e])
+		else: friendship.set(e,f_change[e])
 	find_nodes_with_meta(current.get_tree().root, label+str(value),true)
 static func get_decision(label: String):
 	return decisions.get(label)
+static func get_friendship(label: String):
+	return friendship[label]
 
 const SAVE_PATH = "res://SAVE_DATA.json"
 static func save_game():
@@ -74,10 +85,14 @@ static func save_game():
 		"spawn_point": spawn_point,
 		"flags": flags,
 		"decisions":decisions,
-		"fun_value":fun_value
+		"friendship":friendship,
+		"fun_value":fun_value,
+		"last_complete_ch":last_complete_ch
 	}
 	if current and current.inventory:
 		save_data.set("inventory",current.inventory.get_item_list())
+	if true:#NEED TO CHECK IF WE ARE ON THE MOST RECENT CHAPTER
+		save_data.set("time",current.time_elapsed)
 
 	#file.store_string(JSON.stringify(save_data, "\t"))
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -109,8 +124,12 @@ static func load_game():
 
 	var save_data = json.data
 	print(save_data)
-	
+	print(Stats.current)
 	#cur_scene.assign(save_data.get("cur_scene", {}))
+	time_elapsed = save_data["time"]
+	last_complete_ch = save_data["last_complete_ch"]
+	friendship.clear()
+	friendship.assign(save_data["friendship"])
 	for key in save_data.get("cur_scene", {}):
 		cur_scene[int(key)] = save_data["cur_scene"][key]
 	var d_inv = save_data.get("inventory", {})
@@ -174,3 +193,6 @@ static func end_card_decision():
 	dec_instance.free()
 	dec_instance = null
 	dec_loaded = false
+static var end_scene = preload("res://Prefabs/decision_cards.tscn")
+static func start_end_card():
+	end_scene.instantiate()
