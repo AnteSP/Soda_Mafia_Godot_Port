@@ -1,4 +1,4 @@
-[gd_scene load_steps=335 format=4 uid="uid://bx3pmvq7x4fmr"]
+[gd_scene load_steps=340 format=4 uid="uid://bx3pmvq7x4fmr"]
 
 [ext_resource type="Script" uid="uid://cjtdyp5xkknga" path="res://scripts/stats.gd" id="1_1f7yp"]
 [ext_resource type="Script" uid="uid://ba2j5j7b6tts8" path="res://scripts/pulsate.gd" id="2_fu3uo"]
@@ -28,9 +28,12 @@
 [ext_resource type="Script" uid="uid://55m633i0gbmx" path="res://scripts/Talker.gd" id="21_qa32e"]
 [ext_resource type="Texture2D" uid="uid://c1hkt6l25uqef" path="res://sprites/characters/GG/gun anim.png" id="22_1f7yp"]
 [ext_resource type="Resource" uid="uid://8i57gjhmfs1y" path="res://Dialogue/Chapter1Singles.dialogue" id="22_6q0ob"]
+[ext_resource type="Texture2D" uid="uid://c4tw0g0yj31xp" path="res://sprites/characters/angels.png" id="23_8cxta"]
 [ext_resource type="Texture2D" uid="uid://ckd52c5ukrahi" path="res://sprites/characters/GG/front run-Sheet.png" id="23_fu3uo"]
+[ext_resource type="AudioStream" uid="uid://bdpr1f82m1xef" path="res://sound/metal crusher.wav" id="24_52umd"]
 [ext_resource type="Texture2D" uid="uid://dsnw1hhx1jy83" path="res://sprites/characters/GG/left run-Sheet.png" id="24_k2vm5"]
 [ext_resource type="Texture2D" uid="uid://bs54n00x107fc" path="res://sprites/characters/GG/right run-Sheet.png" id="25_d1rr7"]
+[ext_resource type="AudioStream" uid="uid://b1ee1w28e0r80" path="res://sound/mystery.mp3" id="25_m0t1j"]
 [ext_resource type="Texture2D" uid="uid://ba5od8jdnfm6c" path="res://sprites/characters/nazi/Nazi Death.png" id="26_8cxta"]
 [ext_resource type="Texture2D" uid="uid://dw5f4vmi4im33" path="res://sprites/characters/GG/back run-Sheet.png" id="26_jkcyr"]
 [ext_resource type="Texture2D" uid="uid://c80h721wufbma" path="res://sprites/characters/nazi/Nazi drink.png" id="27_52umd"]
@@ -45,6 +48,7 @@
 [ext_resource type="Texture2D" uid="uid://cs5bxbv6te5d1" path="res://sprites/env/street lamp.png" id="38_j7jxd"]
 [ext_resource type="Texture2D" uid="uid://bnqa1525hg13a" path="res://light.png" id="39_jtyc4"]
 [ext_resource type="Texture2D" uid="uid://cbyrgxyep37lf" path="res://sprites/machinery/soda_atlas.tres" id="39_lp1vj"]
+[ext_resource type="Texture2D" uid="uid://thah7bwj58eo" path="res://sprites/env/Paper.png" id="39_pr4gj"]
 [ext_resource type="Texture2D" uid="uid://db7a73khs5uki" path="res://sprites/env/kipling.png" id="40_jtyc4"]
 [ext_resource type="Resource" uid="uid://c7v5yk1qlccci" path="res://Prefabs/Items/Vinyl Record 1.tres" id="40_qk12n"]
 [ext_resource type="PackedScene" uid="uid://dr1pbs47u47cm" path="res://Prefabs/Items/inv_ui.tscn" id="40_yki5n"]
@@ -272,7 +276,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"Using",
-"speed": 6.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -334,6 +338,9 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k2vm5"]
 radius = 2.0
 height = 26.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cxta"]
+size = Vector2(247, 184)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kv1xx"]
 radius = 2.3
@@ -984,7 +991,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ucwm4"]
-size = Vector2(38, 13)
+size = Vector2(17.5, 5.5)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8e6cd"]
 radius = 1.7857094
@@ -2954,50 +2961,60 @@ position = Vector2(776, -190)
 [node name="Forest" type="Sprite2D" parent="Trees"]
 position = Vector2(608, 398)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="Forest2" type="Sprite2D" parent="Trees"]
 position = Vector2(532, -167)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="Forest3" type="Sprite2D" parent="Trees"]
 z_index = -1
 position = Vector2(489, 129)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="Forest4" type="Sprite2D" parent="Trees"]
 z_index = -1
 position = Vector2(991, 478)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="Forest5" type="Sprite2D" parent="Trees"]
 z_index = -1
 position = Vector2(1414, 477)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="Forest10" type="Sprite2D" parent="Trees"]
 z_index = -1
 position = Vector2(1805, 472)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="Forest6" type="Sprite2D" parent="Trees"]
 z_index = -1
 position = Vector2(1943, 179)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="Forest7" type="Sprite2D" parent="Trees"]
 z_index = -1
 position = Vector2(1935, -116)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="Forest8" type="Sprite2D" parent="Trees"]
 z_index = -1
 position = Vector2(1936, -425)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="Forest9" type="Sprite2D" parent="Trees"]
 z_index = -1
 position = Vector2(628, -445)
 texture = ExtResource("4_f5ulx")
+metadata/_edit_lock_ = true
 
 [node name="NPCs" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -3045,8 +3062,10 @@ one_way_collision_margin = 0.0
 y_sort_enabled = true
 position = Vector2(16, -3)
 sprite_frames = SubResource("SpriteFrames_05245")
-animation = &"Use"
+animation = &"Using"
 autoplay = "default"
+frame = 4
+frame_progress = 0.031599328
 offset = Vector2(0, -33)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="NPCs/Apple Tree"]
@@ -3072,8 +3091,9 @@ one_way_collision_margin = 0.0
 y_sort_enabled = true
 position = Vector2(12, -1)
 sprite_frames = SubResource("SpriteFrames_05245")
-animation = &"Use"
+animation = &"Using"
 autoplay = "default"
+frame_progress = 0.8778178
 offset = Vector2(0, -33)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="NPCs/Apple Tree2"]
@@ -3175,9 +3195,41 @@ one_way_collision_margin = 0.0
 [node name="Sprite2D" type="Sprite2D" parent="NPCs/Trash Can2_crushed"]
 texture = ExtResource("19_k2vm5")
 
+[node name="Demon" type="StaticBody2D" parent="NPCs/Trash Can2_crushed" node_paths=PackedStringArray("type_noise") groups=["Auto_Interact"]]
+visible = false
+position = Vector2(0, -4)
+collision_layer = 4
+script = ExtResource("21_qa32e")
+convo = "Demon"
+resource = ExtResource("22_6q0ob")
+type_noise = NodePath("../../../Talk_Noise")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Trash Can2_crushed/Demon"]
+position = Vector2(-28.5, 6)
+shape = SubResource("RectangleShape2D_8cxta")
+
+[node name="Demon_sprite" type="Sprite2D" parent="NPCs/Trash Can2_crushed/Demon"]
+z_index = 1
+texture = ExtResource("23_8cxta")
+region_enabled = true
+region_rect = Rect2(35.74, 64.845, 27.65, 31.54)
+
+[node name="Metal" type="AudioStreamPlayer2D" parent="NPCs/Trash Can2_crushed/Demon"]
+stream = ExtResource("24_52umd")
+
+[node name="Mystery" type="AudioStreamPlayer2D" parent="NPCs/Trash Can2_crushed/Demon"]
+stream = ExtResource("25_m0t1j")
+
+[node name="PointLight2D" type="PointLight2D" parent="NPCs/Trash Can2_crushed/Demon"]
+scale = Vector2(0.22, 0.22)
+color = Color(1.0852311, 0, 0.50033414, 1)
+energy = 1.37
+texture = ExtResource("39_jtyc4")
+texture_scale = 0.5
+
 [node name="Nazi_bot" type="CharacterBody2D" parent="NPCs" node_paths=PackedStringArray("type_noise") groups=["Interactable"]]
 y_sort_enabled = true
-position = Vector2(1248, 75)
+position = Vector2(1265, 68)
 script = ExtResource("21_qa32e")
 convo = "nazi_bot"
 resource = ExtResource("22_6q0ob")
@@ -3276,7 +3328,7 @@ frame_progress = 0.7794426
 process_mode = 4
 visible = false
 y_sort_enabled = true
-position = Vector2(901, 113)
+position = Vector2(902, 112)
 script = ExtResource("21_qa32e")
 convo = "GG_post_recipe"
 resource = ExtResource("22_6q0ob")
@@ -3314,6 +3366,25 @@ texture = ExtResource("40_jtyc4")
 position = Vector2(1.5, 6)
 shape = SubResource("RectangleShape2D_ucwm4")
 
+[node name="Paper" type="StaticBody2D" parent="NPCs" node_paths=PackedStringArray("type_noise") groups=["Interactable"]]
+y_sort_enabled = true
+position = Vector2(1715, -21)
+collision_layer = 2
+script = ExtResource("21_qa32e")
+convo = "demon_paper"
+resource = ExtResource("22_6q0ob")
+type_noise = NodePath("../../Talk_Noise")
+
+[node name="Kipling" type="Sprite2D" parent="NPCs/Paper"]
+z_index = -1
+position = Vector2(-4, -5)
+texture = ExtResource("39_pr4gj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Paper"]
+position = Vector2(-3, -0.5)
+shape = SubResource("RectangleShape2D_ucwm4")
+one_way_collision_margin = 128.0
+
 [node name="Record" type="StaticBody2D" parent="NPCs" groups=["Interactable"]]
 y_sort_enabled = true
 position = Vector2(1073, 277)
@@ -3343,7 +3414,7 @@ tile_set = SubResource("TileSet_45gbp")
 rendering_quadrant_size = 32
 
 [node name="player" parent="TileMapLayer" instance=ExtResource("8_8e6cd")]
-position = Vector2(1054, 56)
+position = Vector2(1077, 77)
 Inventory = ExtResource("9_5ft6k")
 
 [node name="player_ruler" parent="TileMapLayer" instance=ExtResource("10_cyfm2")]
@@ -3503,263 +3574,323 @@ libraries = {
 }
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.21453246, 0.2515409, 0.30441156, 1)
+color = Color(0.2854812, 0.32856596, 0.3955765, 1)
 
-[node name="Ground" type="Node" parent="."]
+[node name="Ground" type="Node2D" parent="."]
+position = Vector2(-230.5, 80)
+scale = Vector2(1.00761, 1)
+metadata/_edit_lock_ = true
 
 [node name="Grass" type="Sprite2D" parent="Ground"]
 z_index = -5
-position = Vector2(-230.5, 80)
-scale = Vector2(1.00761, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass2" type="Sprite2D" parent="Ground"]
 z_index = -5
-position = Vector2(-230.5, 347.75)
-scale = Vector2(1.00761, 1.03137)
+position = Vector2(0, 267.75)
+scale = Vector2(1, 1.03137)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass3" type="Sprite2D" parent="Ground"]
 z_index = -5
-position = Vector2(-8, 448)
+position = Vector2(220.81958, 368)
+scale = Vector2(0.9924475, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass4" type="Sprite2D" parent="Ground"]
 z_index = -5
-position = Vector2(386, 447)
+position = Vector2(611.8439, 367)
+scale = Vector2(0.9924475, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Square" type="Sprite2D" parent="Ground"]
 modulate = Color(0.374139, 0.374139, 0.374139, 1)
 z_index = -9
-position = Vector2(152, 68)
-scale = Vector2(92, 122)
+position = Vector2(379.61118, -12)
+scale = Vector2(91.30517, 122)
 texture = ExtResource("53_wgatk")
+metadata/_edit_lock_ = true
 
 [node name="4x4 (1)" type="Node2D" parent="Ground"]
+position = Vector2(228.75916, -80)
+scale = Vector2(0.9924475, 1)
+metadata/_edit_lock_ = true
 
 [node name="Grass4" type="Sprite2D" parent="Ground/4x4 (1)"]
 z_index = -5
 position = Vector2(534, -16)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass5" type="Sprite2D" parent="Ground/4x4 (1)"]
 z_index = -5
 position = Vector2(534, 255)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass6" type="Sprite2D" parent="Ground/4x4 (1)"]
 z_index = -5
 position = Vector2(934.00977, -16.5)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass7" type="Sprite2D" parent="Ground/4x4 (1)"]
 z_index = -5
 position = Vector2(934, 254)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="4x4 (2)" type="Node2D" parent="Ground"]
-position = Vector2(799, 0)
+position = Vector2(1021.72473, -80)
+scale = Vector2(0.9924475, 1)
+metadata/_edit_lock_ = true
 
 [node name="Grass4" type="Sprite2D" parent="Ground/4x4 (2)"]
 z_index = -5
 position = Vector2(534, -16)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass5" type="Sprite2D" parent="Ground/4x4 (2)"]
 z_index = -5
 position = Vector2(534, 255)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass6" type="Sprite2D" parent="Ground/4x4 (2)"]
 z_index = -5
 position = Vector2(934.00977, -16.5)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass7" type="Sprite2D" parent="Ground/4x4 (2)"]
 z_index = -5
 position = Vector2(934, 254)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="4x4 (2)2" type="Node2D" parent="Ground"]
-position = Vector2(801, -539)
+position = Vector2(1023.7096, -619)
+scale = Vector2(0.9924475, 1)
+metadata/_edit_lock_ = true
 
 [node name="Grass4" type="Sprite2D" parent="Ground/4x4 (2)2"]
 z_index = -5
 position = Vector2(534, 56.750023)
 scale = Vector2(1.0152779, 0.46309954)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass5" type="Sprite2D" parent="Ground/4x4 (2)2"]
 z_index = -5
 position = Vector2(534, 255)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass6" type="Sprite2D" parent="Ground/4x4 (2)2"]
 z_index = -5
 position = Vector2(934.00977, 56.500004)
 scale = Vector2(1.0152779, 0.4612546)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass7" type="Sprite2D" parent="Ground/4x4 (2)2"]
 z_index = -5
 position = Vector2(934, 254)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="4x4 (2)3" type="Node2D" parent="Ground"]
-position = Vector2(2, -541)
+position = Vector2(230.74405, -621)
+scale = Vector2(0.9924475, 1)
+metadata/_edit_lock_ = true
 
 [node name="Grass4" type="Sprite2D" parent="Ground/4x4 (2)3"]
 z_index = -5
 position = Vector2(534, -16)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass5" type="Sprite2D" parent="Ground/4x4 (2)3"]
 z_index = -5
 position = Vector2(534, 255)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass6" type="Sprite2D" parent="Ground/4x4 (2)3"]
 z_index = -5
 position = Vector2(934.00977, -16.5)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass7" type="Sprite2D" parent="Ground/4x4 (2)3"]
 z_index = -5
 position = Vector2(934, 254)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="4x4 (2)4" type="Node2D" parent="Ground"]
-position = Vector2(399, 533)
+position = Vector2(624.7457, 453)
+scale = Vector2(0.9924475, 1)
+metadata/_edit_lock_ = true
 
 [node name="Grass4" type="Sprite2D" parent="Ground/4x4 (2)4"]
 z_index = -5
 position = Vector2(534, -16)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass5" type="Sprite2D" parent="Ground/4x4 (2)4"]
 z_index = -5
 position = Vector2(534, 255)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass6" type="Sprite2D" parent="Ground/4x4 (2)4"]
 z_index = -5
 position = Vector2(934.00977, -16.5)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass7" type="Sprite2D" parent="Ground/4x4 (2)4"]
 z_index = -5
 position = Vector2(934, 254)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="4x4 (2)5" type="Node2D" parent="Ground"]
-position = Vector2(1190, 533)
+position = Vector2(1409.7717, 453)
+scale = Vector2(0.9924475, 1)
+metadata/_edit_lock_ = true
 
 [node name="Grass4" type="Sprite2D" parent="Ground/4x4 (2)5"]
 z_index = -5
 position = Vector2(534, -16)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass5" type="Sprite2D" parent="Ground/4x4 (2)5"]
 z_index = -5
 position = Vector2(534, 255)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass6" type="Sprite2D" parent="Ground/4x4 (2)5"]
 z_index = -5
 position = Vector2(934.00977, -16.5)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass7" type="Sprite2D" parent="Ground/4x4 (2)5"]
 z_index = -5
 position = Vector2(934, 254)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="4x4 (2)6" type="Node2D" parent="Ground"]
-position = Vector2(1587, 108)
+position = Vector2(1803.7733, 28)
+scale = Vector2(0.9924475, 1)
+metadata/_edit_lock_ = true
 
 [node name="Grass4" type="Sprite2D" parent="Ground/4x4 (2)6"]
 z_index = -5
 position = Vector2(534, -16)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass5" type="Sprite2D" parent="Ground/4x4 (2)6"]
 z_index = -5
 position = Vector2(534, 255)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass6" type="Sprite2D" parent="Ground/4x4 (2)6"]
 z_index = -5
 position = Vector2(934.00977, -16.5)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass7" type="Sprite2D" parent="Ground/4x4 (2)6"]
 z_index = -5
 position = Vector2(934, 254)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="4x4 (2)7" type="Node2D" parent="Ground"]
-position = Vector2(1584, -403)
+position = Vector2(1800.796, -483)
+scale = Vector2(0.9924475, 1)
+metadata/_edit_lock_ = true
 
 [node name="Grass4" type="Sprite2D" parent="Ground/4x4 (2)7"]
 z_index = -5
 position = Vector2(534, -11.25)
 scale = Vector2(1.0152779, 0.96494466)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass5" type="Sprite2D" parent="Ground/4x4 (2)7"]
 z_index = -5
 position = Vector2(534, 255)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass6" type="Sprite2D" parent="Ground/4x4 (2)7"]
 z_index = -5
 position = Vector2(934.00977, -11.5)
 scale = Vector2(1.0152779, 0.96309966)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Grass7" type="Sprite2D" parent="Ground/4x4 (2)7"]
 z_index = -5
 position = Vector2(934, 254)
 scale = Vector2(1.0152779, 1)
 texture = ExtResource("52_340af")
+metadata/_edit_lock_ = true
 
 [node name="Concrete" type="Sprite2D" parent="Ground"]
 self_modulate = Color(0.38928655, 0.38928664, 0.38928658, 1)
-position = Vector2(1694.5, -697.5)
-scale = Vector2(279.24997, 76.75001)
+position = Vector2(1910.4614, -777.5)
+scale = Vector2(277.14093, 76.75001)
 texture = ExtResource("53_wgatk")
+metadata/_edit_lock_ = true
 
 [node name="Lamp" type="Sprite2D" parent="Ground"]
-position = Vector2(1182, -537)
+position = Vector2(1401.8322, -617)
+scale = Vector2(0.9924475, 1)
 texture = ExtResource("38_j7jxd")
+metadata/_edit_lock_ = true
 
 [node name="PointLight2D" type="PointLight2D" parent="Ground/Lamp"]
 position = Vector2(-2, -34.999973)
@@ -3768,6 +3899,7 @@ energy = 0.75
 texture = ExtResource("39_jtyc4")
 offset = Vector2(8.46, 0)
 texture_scale = 0.5
+metadata/_edit_lock_ = true
 
 [node name="PointLight2D2" type="PointLight2D" parent="Ground/Lamp"]
 position = Vector2(0, -22.965)
@@ -3776,11 +3908,14 @@ color = Color(1.0850894, 0.8831597, 0.49884152, 1)
 energy = 2.0
 texture = ExtResource("39_jtyc4")
 texture_scale = 0.01
+metadata/_edit_lock_ = true
 
 [node name="Police" type="Sprite2D" parent="Ground"]
 visible = false
-position = Vector2(1167, -453)
+position = Vector2(1386.9454, -533)
+scale = Vector2(0.9924475, 1)
 texture = ExtResource("38_j7jxd")
+metadata/_edit_lock_ = true
 
 [node name="PointLight2D" type="PointLight2D" parent="Ground/Police"]
 position = Vector2(-2, -34.999973)
@@ -3789,6 +3924,7 @@ energy = 0.7
 texture = ExtResource("39_jtyc4")
 offset = Vector2(8.46, 0)
 texture_scale = 1.33
+metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ground/Police"]
 libraries = {
@@ -3797,8 +3933,10 @@ libraries = {
 autoplay = "police"
 
 [node name="Lamp2" type="Sprite2D" parent="Ground"]
-position = Vector2(1629, -537)
+position = Vector2(1845.4562, -617)
+scale = Vector2(0.9924475, 1)
 texture = ExtResource("38_j7jxd")
+metadata/_edit_lock_ = true
 
 [node name="PointLight2D" type="PointLight2D" parent="Ground/Lamp2"]
 position = Vector2(0, -22.965)
@@ -3807,6 +3945,7 @@ energy = 0.75
 texture = ExtResource("39_jtyc4")
 offset = Vector2(8.46, 0)
 texture_scale = 0.5
+metadata/_edit_lock_ = true
 
 [node name="PointLight2D2" type="PointLight2D" parent="Ground/Lamp2"]
 position = Vector2(0, -22.965)
@@ -3815,6 +3954,7 @@ color = Color(1.0850894, 0.8831597, 0.49884152, 1)
 energy = 2.0
 texture = ExtResource("39_jtyc4")
 texture_scale = 0.01
+metadata/_edit_lock_ = true
 
 [node name="Apple Sacs" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -3947,10 +4087,18 @@ one_way_collision_margin = 0.0
 
 [node name="soda_info" parent="Soda machine" node_paths=PackedStringArray("Recipe_Button") instance=ExtResource("63_jkcyr")]
 visible = false
-z_index = 1
+light_mask = 2
 offset_left = 5.0
 offset_right = 45.0
 Recipe_Button = NodePath("../../CanvasLayer/RecipeButton")
+
+[node name="PointLight2D" type="PointLight2D" parent="Soda machine/soda_info"]
+position = Vector2(22.006468, 21.359222)
+scale = Vector2(8.904, 8.904)
+energy = 0.5
+range_item_cull_mask = 2
+texture = ExtResource("39_jtyc4")
+texture_scale = 0.02
 
 [node name="Ch1_End_CS" type="AnimationPlayer" parent="." node_paths=PackedStringArray("talkers_disable_on_start", "disable_on_start", "enable_on_start", "CS_tnoise")]
 libraries = {
@@ -4039,6 +4187,7 @@ position = Vector2(1097, 2045)
 [node name="CS_tnoise2" type="AudioStreamPlayer" parent="Ch1_End_CS" groups=["tnoise"]]
 
 [node name="Ysort" type="Node2D" parent="Ch1_End_CS"]
+visible = false
 y_sort_enabled = true
 
 [node name="Player Actor" type="CharacterBody2D" parent="Ch1_End_CS/Ysort"]
@@ -4192,7 +4341,6 @@ max_distance = 4096.0
 panning_strength = 0.0
 
 [node name="Talk_Noise" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("68_yjtts")
 
 [connection signal="pressed" from="CanvasLayer/InventoryButton" to="CanvasLayer/InventoryButton" method="_on_pressed"]
 [connection signal="pressed" from="CanvasLayer/RecipeButton" to="CanvasLayer/RecipeButton" method="_on_pressed"]

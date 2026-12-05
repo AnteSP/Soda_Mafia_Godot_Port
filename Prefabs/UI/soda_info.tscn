@@ -68,6 +68,7 @@ _data = {
 
 [node name="soda_info" type="ColorRect"]
 self_modulate = Color(1, 1, 1, 0.627451)
+visibility_layer = 2
 offset_left = 3.0
 offset_top = -65.0
 offset_right = 43.0
@@ -77,6 +78,8 @@ script = ExtResource("1_u8btx")
 
 [node name="Panel" type="Panel" parent="."]
 modulate = Color(1, 1, 1, 0.63529414)
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 13.0
 offset_top = 1.0
@@ -86,6 +89,8 @@ scale = Vector2(0.25, 0.25)
 mouse_filter = 1
 
 [node name="recipe_label" type="RichTextLabel" parent="Panel"]
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 8.000001
 offset_right = 248.96382
@@ -99,6 +104,8 @@ NONE
 "
 
 [node name="craftable_label" type="RichTextLabel" parent="Panel"]
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 8.0
 offset_top = 36.0
@@ -112,6 +119,8 @@ text = "ABLE TO MAKE:
 N/A"
 
 [node name="recipe_display" type="TextureRect" parent="Panel"]
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = -53.12507
 offset_top = 3.125
@@ -124,6 +133,8 @@ stretch_mode = 5
 
 [node name="item_display1" parent="Panel" instance=ExtResource("3_u8btx")]
 visible = false
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = -48.0
 offset_top = 128.0
@@ -132,6 +143,8 @@ offset_bottom = 187.0
 
 [node name="item_display2" parent="Panel" instance=ExtResource("3_u8btx")]
 visible = false
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = -20.000008
 offset_top = 128.0
@@ -140,6 +153,8 @@ offset_bottom = 187.0
 
 [node name="item_display3" parent="Panel" instance=ExtResource("3_u8btx")]
 visible = false
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 7.999997
 offset_top = 128.0
@@ -148,6 +163,8 @@ offset_bottom = 187.0
 
 [node name="item_display4" parent="Panel" instance=ExtResource("3_u8btx")]
 visible = false
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 35.999996
 offset_top = 128.0
@@ -156,6 +173,8 @@ offset_bottom = 187.0
 
 [node name="item_display5" parent="Panel" instance=ExtResource("3_u8btx")]
 visible = false
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 63.999996
 offset_top = 128.0
@@ -163,6 +182,8 @@ offset_right = 123.0
 offset_bottom = 187.0
 
 [node name="BOTTOM_num" type="RichTextLabel" parent="Panel"]
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 88.0
 offset_top = 120.0
@@ -175,6 +196,8 @@ theme_override_font_sizes/normal_font_size = 16
 text = "0"
 
 [node name="TOP_num" type="RichTextLabel" parent="Panel"]
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 84.0
 offset_top = 72.0
@@ -187,6 +210,8 @@ theme_override_font_sizes/normal_font_size = 16
 text = "N/A"
 
 [node name="MIDDLE_num" type="RichTextLabel" parent="Panel"]
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 84.0
 offset_top = 96.0
@@ -199,11 +224,15 @@ theme_override_font_sizes/normal_font_size = 16
 
 [node name="WARNING" type="ColorRect" parent="."]
 visible = false
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Label" type="Label" parent="WARNING"]
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 1.9417477
 offset_top = 12.944984
@@ -218,6 +247,8 @@ Recipe"
 
 [node name="WARNING2" type="ColorRect" parent="."]
 visible = false
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_top = 17.475729
 offset_right = 40.0
@@ -225,12 +256,14 @@ offset_bottom = 26.537222
 color = Color(0.74658525, 2.0094587e-06, 8.663535e-07, 1)
 
 [node name="Label" type="Label" parent="WARNING2"]
+light_mask = 3
+visibility_layer = 3
 layout_mode = 0
 offset_left = 1.2944984
 offset_right = 177.2945
 offset_bottom = 39.000004
 scale = Vector2(0.215, 0.215)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_yc5hk")
 theme_override_font_sizes/font_size = 16
 text = "Need More

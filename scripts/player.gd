@@ -27,6 +27,7 @@ static var just_pressed = false
 var down_never_came_up = false
 
 func player_movement(_delta):
+	var input_dir = Input.get_vector("A", "D", "W", "S")
 	if stopped:
 		if Input.is_action_just_pressed("Space"):
 			sbp.space_bar_prompt_reference.play("pressed")
@@ -36,6 +37,7 @@ func player_movement(_delta):
 			sbp.space_bar_prompt_reference.play("default")
 			sbp.space_bar_prompt_reference.self_modulate = Color(1,1,1,0.46)
 			down_never_came_up = false
+		#update_animation("walk", input_dir)
 		return
 	else:
 		if down_never_came_up and Input.is_action_just_released("Space"):
@@ -50,7 +52,6 @@ func player_movement(_delta):
 			#stopped = true
 		return
 
-	var input_dir = Input.get_vector("A", "D", "W", "S")
 	if Input.is_action_pressed("Shift"):
 		actual_speed = float(speed)/3
 	else:
@@ -79,6 +80,7 @@ static func start_stop_movement(start: bool, cause: String):
 	else:
 		stop_sources.append(cause)
 		stopped = true
+		player.current.update_animation("idle", Vector2.ZERO)
 	
 	print("STOPPED PLAYER " , stopped)
 

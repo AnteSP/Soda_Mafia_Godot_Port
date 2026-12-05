@@ -27,6 +27,7 @@ func update(full_update= false):
 	
 	$Panel/recipe_display.texture = Rec_ui_slot.selected.recipe_product.texture
 	$Panel/recipe_label.text = "SELECTED RECIPE: " + Rec_ui_slot.selected.recipe_product.name
+	$Panel/recipe_display.tooltip_text = Rec_ui_slot.selected.recipe_product.name
 	pairs.assign(Rec_ui_slot.selected.ingredients_items.map(Inv_UI.static_inv.find_pair_z))
 	craftable_pairs.assign( {pairs[0].item.name:pairs[0].quantity} )
 	for p in range(1, pairs.size()):
@@ -49,6 +50,7 @@ func update(full_update= false):
 		var node = get_node("Panel/item_display" + str(count))
 		node.visible = true
 		node.texture = Inv.find_inv_item("res://Prefabs/Items",p).texture
+		node.tooltip_text = Inv.find_inv_item("res://Prefabs/Items",p).name
 		count -= 1
 		var p_bar: Control = node.get_node("Progress_bar")
 		p_bar.size.y = 0

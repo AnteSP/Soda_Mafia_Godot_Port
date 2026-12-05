@@ -23,6 +23,41 @@ else
 You: The fuck is that? A... Lizard?[#tnoise=DefaultMaleTypeNoise.wav]
 => END
 
+~ demon_paper
+[br][center][b]Open letter from Father John[/b][/center][#tnoise=null]
+Recently, I was exorcizing a most powerful demon. Although succesful, I could not destroy the demon. I had to seal it away in the nearest thing that happened to be there at the time, the trash can in Kipling Park
+It should now be safely sealed away in there
+The only thing that could possibly free it is if something crazy happened, like if a tank ran it over or something. But nothing like that's ever gonna happen teehee \:3
+=> END
+
+~ Demon
+do Talker.active_talker.get_node("Metal").play()
+do player.start_stop_movement(false,"Demon")
+do Talker.active_talker.get_node("../../Nazi_tank").remove_from_group("Interactable")
+do get_tree().create_timer(4.2).timeout
+do Talker.active_talker.visible = true
+Demon: AAAAGH I'm FREEE! [#tnoise=huh.wav]
+do get_tree().create_timer(1).timeout
+Demon: ...
+You: Wha!?- DEMONS ARE REAL!?[#tnoise=DefaultMaleTypeNoise.wav]
+Demon: Human!- Er, oh... Your soul... Your soul is that of a dead person. Yet you're clearly living. How?...[#tnoise=huh.wav]
+Demon: Er- BUT, I don't have much time. There is a war underway, human, over the entropy of the universe
+Demon: If we don't stop them, humanity shall fall!
+Demon: They're going to kill a human very important in our war by crashing his plane. I'm the only one left who knows about it!
+Demon: I need to go and save him
+Demon: Listen, human, one day in the future... A man in flowing garb, and gold shining eye shall come and thank you for saving his life
+Demon: When that time comes, you will have a decision to make. A decision to join the war, or ignore it like so many others
+Demon: Adieu, human
+do Talker.active_talker.get_node("Mystery").play()
+do Talker.active_talker.visible = false
+do get_tree().create_timer(1).timeout
+Nazi: Vat... die FUCK DID YOU DO UNTERMENSCH!? [#tnoise=NaziTypeNoise.wav]
+Nazi: I could not even see any of zat I cannot turn around in zis stupid tank!!!
+do item_Get_Anim.start_anim_raw("Big Secret FOUND",null)
+do Stats.set_flag("Ch1Demon",true)
+do player.start_stop_movement(true,"Demon")
+=> END
+
 ~ nazi_tank
 Nazi: You're not my dad![#tnoise=NaziTypeNoise.wav]
 Nazi: I'm in a tank and you're not

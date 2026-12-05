@@ -71,9 +71,9 @@ static func set_decision(label: String,value: int,f_change: Dictionary[String,in
 		else: friendship.set(e,f_change[e])
 	find_nodes_with_meta(current.get_tree().root, label+str(value),true)
 static func get_decision(label: String):
-	return decisions.get(label)
+	return "" if not decisions.get(label) else str(int(decisions.get(label)))
 static func get_friendship(label: String):
-	return friendship[label]
+	return friendship.get(label)
 
 const SAVE_PATH = "res://SAVE_DATA.json"
 static func save_game():
@@ -130,6 +130,8 @@ static func load_game():
 	last_complete_ch = save_data["last_complete_ch"]
 	friendship.clear()
 	friendship.assign(save_data["friendship"])
+	decisions.clear()
+	decisions.assign(save_data["decisions"])
 	for key in save_data.get("cur_scene", {}):
 		cur_scene[int(key)] = save_data["cur_scene"][key]
 	var d_inv = save_data.get("inventory", {})
@@ -139,7 +141,7 @@ static func load_game():
 	for f in flags:
 		find_nodes_with_meta(current.get_tree().root, f,flags[f])
 	for d in decisions:
-		find_nodes_with_meta(current.get_tree().root, d+str(flags[d]),true)
+		find_nodes_with_meta(current.get_tree().root, d+str(decisions[d]),true)
 	fun_value = save_data.get("fun_value", {})
 	#GameState.inventory = save_data.get("inventory", {})
 	#GameState.flags = save_data.get("flags", {})
@@ -193,6 +195,8 @@ static func end_card_decision():
 	dec_instance.free()
 	dec_instance = null
 	dec_loaded = false
-static var end_scene = preload("res://Prefabs/decision_cards.tscn")
+static var end_scene = preload("res://Prefabs/end_card.tscn")
+var ending_chapter = false
 static func start_end_card():
-	end_scene.instantiate()
+	#await current.get_tree().create_timer(0.5).timeout
+	current.get_node("/root/Transition").add_child(end_scene.instantiate())

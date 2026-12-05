@@ -1,13 +1,23 @@
 extends Button
 
-@export var switch_to_scene : PackedScene
+@export_file("*.tscn") var end_with_scene_path: String = ""
 @export var screen_material : CanvasItem
 @export var mouse_blocked: Control
 var flowerwall_node
+static var default_material : ShaderMaterial = null
 
 func _ready():
-	# Find the flowerwall_pp node anywhere in the scene
 	flowerwall_node = get_tree().root.find_child("flowerwall_crt", true, false)
+	print("UTILS READY")
+	if default_material == null and screen_material:
+		default_material = screen_material.material.duplicate()
+		print("UTILS DOING DEFAULT")
+	elif screen_material:
+		screen_material.material = default_material.duplicate()
+		print("UTILS REDOING")
+		remove_crt()
+	# Find the flowerwall_pp node anywhere in the scene
+	
 
 func _enter_tree() -> void:
 	pressed.connect(_on_button_pressed)
@@ -25,12 +35,15 @@ func _on_button_pressed() -> void:
 		await get_tree().create_timer(2).timeout
 		Stats.end_card_decision()
 		return
-	if switch_to_scene == null:
+	if end_with_scene_path == "":
 		Stats.end_card_intro()
+		flowerwall_node._ready()
 		return
 	if get_tree().current_scene.name != "main menu":
 		print("GOT: " + get_tree().current_scene.name)
-		get_tree().change_scene_to_packed(switch_to_scene)
+		get_tree().change_scene_to_file(end_with_scene_path)
+		if get_node("/root/Transition/End_Card"):
+			get_node("/root/Transition/End_Card").free()
 		return
 	
 	var tweens = [] ; for i in range(18): tweens.append(create_tween())
@@ -65,7 +78,7 @@ func _on_button_pressed() -> void:
 	#flowerwallPP.should_enable_crt()
 	#flowerwallPP.should_enable_bloom()
 	await tweens[0].finished
-	get_tree().change_scene_to_packed(switch_to_scene)
+	get_tree().change_scene_to_file(end_with_scene_path)
 
 func _on_mouse_entered():
 	self_modulate = Color("6ab7ff")
@@ -82,3 +95,31 @@ func _on_button_up() -> void:
 	self_modulate = Color.WHITE
 	if mouse_blocked:
 		mouse_blocked.mouse_filter = Control.MOUSE_FILTER_STOP
+
+func remove_crt():
+	# Dithering
+	flowerwall_node.DITHERING_SHADER.set_shader_parameter("downscaling_strength", 1.0)
+	flowerwall_node.DITHERING_SHADER.set_shader_parameter("color_compression", 1.0)
+
+	# Blur
+	flowerwall_node.BLURY_SHADER.set_shader_parameter("radius", 0.0)
+	flowerwall_node.BLURX_SHADER.set_shader_parameter("radius", 0.0)
+
+	# CRT
+	flowerwall_node.CRT_SHADER.set_shader_parameter("grain_strength", 0.0)
+	flowerwall_node.CRT_SHADER.set_shader_parameter("scanline_opacity", 0.0)
+	flowerwall_node.CRT_SHADER.set_shader_parameter("scanline_thickness", 0.0)
+	flowerwall_node.CRT_SHADER.set_shader_parameter("scanlines_interval", 0.0)
+	flowerwall_node.CRT_SHADER.set_shader_parameter("curve_power", 1.0)
+	flowerwall_node.CRT_SHADER.set_shader_parameter("vignette_size", 0.0)
+	flowerwall_node.CRT_SHADER.set_shader_parameter("vignette_smoothness", 0.0)
+	flowerwall_node.CRT_SHADER.set_shader_parameter("wiggle", 0.0)
+	flowerwall_node.CRT_SHADER.set_shader_parameter("chromatic_aberration_strength", 0.0)
+	flowerwall_node.CRT_SHADER.set_shader_parameter("brightness_multiplier", 1.0)
+
+	# Bloom
+	flowerwall_node.BLOOM_SHADER.set_shader_parameter("bloom_threshold", 1.0)
+	flowerwall_node.BLOOM_SHADER.set_shader_parameter("bloom_intensity", 0.0)
+	
+	flowerwall_node.CRT_SHADER.set("shader_parameter/enable_rgb_grid", false)
+	pass

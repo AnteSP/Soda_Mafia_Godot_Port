@@ -7,7 +7,7 @@ var OG_position: Vector2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if get_node(".") is not RigidBody2D:
-		push_warning(name + " is pushable and needs to be a rigidbody2D but it doesnt")
+		push_warning(name + " is pushable and needs to be a rigidbody2D but it isnt")
 
 func _physics_process(_delta: float) -> void:
 	

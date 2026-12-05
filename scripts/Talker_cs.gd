@@ -123,6 +123,7 @@ func post_dialogue_cleanup(_resource: DialogueResource):
 	stopping = true
 	if fade_instance:
 		fade_instance.hide()
+	#if not Stats.current or not Stats.current.ending_chapter:
 	Transition.end_cutscene()
 	if DialogueManagerExampleBalloon.doing_force_finish:
 		AudioServer.get_bus_effect(0, 0).pitch_scale = 1
@@ -161,6 +162,9 @@ func pack_up():
 		print("PACKUP prevented- stopping echo [THIS SHOULD NOT HAVE HAPPENED]")
 		DialogueManagerExampleBalloon.change_type_noise(null)
 		stopped_echo = true
+		return
+	if Stats.current.ending_chapter:
+		Stats.start_end_card()
 		return
 	print("PACKUP PROCESSING")
 	for d in disable_on_start:

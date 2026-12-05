@@ -77,7 +77,8 @@ Nazi: I love it vhen ze vermon admit zat zey are nozing but human vaste
 ???: Drink up everybody!
 do TalkerCS.start_stop_CS(false)
 do TalkerCS.call_out("Nazis drink")
-do get_tree().create_timer(4.0).timeout
+if not DialogueManagerExampleBalloon.doing_force_finish:
+	do get_tree().create_timer(4.0).timeout
 Nazi: Hmm... Zis drink taste qvite strange... Conker Coola ist definitely better[#tnoise=NaziTypeNoise.wav]
 You: Gr...[#tnoise=DefaultMaleTypeNoise.wav]
 Nazi: Oh... [#tnoise=NaziTypeNoise.wav]
@@ -88,7 +89,8 @@ do TalkerCS.call_out("nazi_tank dies")
 Nazi: Hans!?- AAAAHHH
 Nazi: Oh veiner shnitzel
 do TalkerCS.call_out("nazi_bottom dies")
-do get_tree().create_timer(3.0).timeout
+if not DialogueManagerExampleBalloon.doing_force_finish:
+	do get_tree().create_timer(3.0).timeout
 do TalkerCS.do_movement("Ysort/GG","GPos1",20,true)
 ???: And DAT's how ya do a job. Nice and clean[#tnoise=MafiaTypeNoise.wav]
 You: I... I just saw people die in front of me thats so fucked up[#tnoise=DefaultMaleTypeNoise.wav]
@@ -99,11 +101,13 @@ Nazi: *GASP![#tnoise=NaziTypeNoise.wav]
 Nazi: I... I.. Alive!...
 Nazi: HELP!
 do TalkerCS.do_movement("Ysort/GG","GPos2",40,false)
-do get_tree().create_timer(2.0).timeout
+if not DialogueManagerExampleBalloon.doing_force_finish:
+	do get_tree().create_timer(2.0).timeout
 ???: Still kickin eh tough guy?[#tnoise=MafiaTypeNoise.wav]
 do TalkerCS.call_out("GG_stomp")
 do stats.bg_music_change(-20,1,"NONE")
-do get_tree().create_timer(1.0).timeout
+if not DialogueManagerExampleBalloon.doing_force_finish:
+	do get_tree().create_timer(1.0).timeout
 do TalkerCS.do_movement("Ysort/Player Actor","PPos1",50,false)
 do stats.bg_music_change(0,5,"1970s police.wav")
 You: Whoa! HEY! HEY! Stop! What are you doing!?[#tnoise=DefaultMaleTypeNoise.wav]
@@ -128,7 +132,8 @@ Cop: That man is from the mafia. Step back! He's killed- TORTURED dozens and eve
 G.G: It's cause dose DAMN kids were stealin' my gabagool, NOBODY touches my gabagool[#tnoise=MafiaTypeNoise.wav]
 do TalkerCS.call_out("GG_shoot")
 Cop: Gaba Goon, you're under arrest for the murder of-[#tnoise=MaleCopTypeNoise.wav]
-do get_tree().create_timer(1.3).timeout
+if not DialogueManagerExampleBalloon.doing_force_finish:
+	do get_tree().create_timer(1.3).timeout
 do CamZoom.main_camera.child.start(4,15,1)
 You: ...[#tnoise=DefaultMaleTypeNoise.wav]
 do TalkerCS.do_movement("Ysort/GG","GPos3",20,false)
@@ -162,17 +167,19 @@ do TalkerCS.do_movement("Ysort/Player Actor","PPos4",60,true)
 You: ...
 do TalkerCS.call_out("soda_machine_gone")
 do item_Get_Anim.start_anim_raw("Soda Machine",load("res://sprites/machinery/soda_atlas.tres"))
-do get_tree().create_timer(1).timeout
+if not DialogueManagerExampleBalloon.doing_force_finish:
+	do get_tree().create_timer(1).timeout
 do TalkerCS.do_movement("Ysort/Player Actor","PPos5",60,true)
-do get_tree().create_timer(0.5).timeout
+if not DialogueManagerExampleBalloon.doing_force_finish:
+	do get_tree().create_timer(0.5).timeout
 do TalkerCS.do_movement("Ysort/Player Actor","GPos6",60,true)
 You: ...
 do TalkerCS.do_movement("Ysort/Cop2","CPos3",190,true)
-~ cs3
 Cop#2: Officer Lloyd![#tnoise=MaleCopTypeNoise.wav]
 do Transition.set_custom_text("Hours later...")
 do Transition.start_cuscene()
-do get_tree().create_timer(1).timeout
+if not DialogueManagerExampleBalloon.doing_force_finish:
+	do get_tree().create_timer(1).timeout
 do CamZoom.main_camera.child.set_sway(15,1.5)
 do CamZoom.main_camera.child.start_sway()
 do TalkerCS.change_cam_pos("CamPos2",0)
@@ -214,8 +221,7 @@ elif Stats.get_decision("Ch1-GGQuestion")==2:
 	G.G: I've killed a lot o' people who tought dey shouldn't be afraid o' me
 	You: ...[#tnoise=DefaultMaleTypeNoise.wav]
 	You: Well I just have a lot more important things to worry about I guess
+~ cs3
 You: (I'm coming for you, [bgcolor=red]brother[/bgcolor]...)[#tnoise=null]
-do Stats.start_end_card()
-while true:
-	do get_tree().create_timer(5).timeout
+do Stats.current.ending_chapter = true
 => END

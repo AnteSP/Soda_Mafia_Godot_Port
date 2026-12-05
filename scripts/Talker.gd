@@ -10,11 +10,8 @@ static var active_talker: Talker
 @export var type_noise: AudioStreamPlayer
 var balloon
 
-
-
-
-
 func Use(_inp):
+	
 	DialogueManager.connect("dialogue_started", pre_dialogue_prep)
 	DialogueManager.connect("dialogue_ended", post_dialogue_cleanup)
 	DialogueManagerExampleBalloon.change_type_noise(type_noise)
@@ -47,8 +44,8 @@ func post_dialogue_cleanup(_resource: DialogueResource):
 	
 static func face_player():
 	if not active_talker: return
-	var xdist = active_talker.position.x - player.current.position.x
-	var ydist = active_talker.position.y - player.current.position.y
+	var xdist = active_talker.global_position.x - player.current.global_position.x
+	var ydist = active_talker.global_position.y - player.current.global_position.y
 	if abs(xdist) > abs(ydist):
 		if xdist < 0: active_talker.get_node("AnimatedSprite2D").play("idle_right")
 		else: active_talker.get_node("AnimatedSprite2D").play("idle_left")

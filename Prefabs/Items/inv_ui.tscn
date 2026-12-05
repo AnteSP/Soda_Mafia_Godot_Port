@@ -263,7 +263,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_outline_size = 10
 theme_override_fonts/normal_font = ExtResource("4_d3ui7")
 theme_override_font_sizes/normal_font_size = 50
-text = "Title"
+text = "Item name"
 
 [node name="Description" type="RichTextLabel" parent="."]
 layout_mode = 0

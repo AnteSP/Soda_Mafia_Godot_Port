@@ -1,11 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://8psbrt4krs21"]
+[gd_scene load_steps=7 format=3 uid="uid://8psbrt4krs21"]
 
 [ext_resource type="Script" uid="uid://dgql8urs3hns1" path="res://scripts/end_card.gd" id="1_0tlxa"]
 [ext_resource type="FontFile" uid="uid://bqswrwoxq6kq4" path="res://Misc/oregon-bound.otf" id="1_bb4m4"]
 [ext_resource type="Texture2D" uid="uid://b1fcyani76hpo" path="res://sprites/UI/play 1.png" id="2_hk243"]
 [ext_resource type="Texture2D" uid="uid://ox551fu321l3" path="res://sprites/UI/play 2.png" id="2_t1duq"]
 [ext_resource type="Script" uid="uid://db240uog5wl2q" path="res://scripts/Utils.gd" id="3_t1duq"]
-[ext_resource type="PackedScene" uid="uid://dqhym4kq6vyim" path="res://main menu.tscn" id="4_a6sm7"]
 [ext_resource type="AudioStream" uid="uid://bqqcys8vxtxaf" path="res://sound/Item1 Quiet.ogg" id="7_r4pcy"]
 
 [node name="End_Card" type="Control"]
@@ -84,6 +83,30 @@ theme_override_font_sizes/normal_font_size = 35
 text = "Mafia Respect: -2"
 horizontal_alignment = 1
 
+[node name="Time" type="RichTextLabel" parent="Back"]
+visible = false
+layout_mode = 0
+offset_left = 13.0
+offset_top = 210.0
+offset_right = 902.0
+offset_bottom = 265.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_bb4m4")
+theme_override_font_sizes/normal_font_size = 40
+text = "Time: 00:00"
+
+[node name="Big Secret" type="RichTextLabel" parent="Back"]
+visible = false
+layout_mode = 0
+offset_left = 18.0
+offset_top = 258.0
+offset_right = 899.0
+offset_bottom = 313.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_bb4m4")
+theme_override_font_sizes/normal_font_size = 40
+text = "Big Secret: Not found"
+
 [node name="Relationship Back2" type="ColorRect" parent="Back"]
 layout_mode = 0
 offset_left = 5.0
@@ -101,56 +124,32 @@ offset_right = 889.0
 offset_bottom = 60.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("1_bb4m4")
-theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/normal_font_size = 20
 text = "*[Decision not found]"
 
 [node name="Decision2" type="RichTextLabel" parent="Back/Relationship Back2"]
 visible = false
 layout_mode = 0
-offset_left = 8.0
-offset_top = 51.0
-offset_right = 889.0
-offset_bottom = 106.0
+offset_left = 7.0
+offset_top = 56.0
+offset_right = 888.0
+offset_bottom = 111.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("1_bb4m4")
-theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/normal_font_size = 20
 text = "*[Decision not found]"
 
 [node name="Decision3" type="RichTextLabel" parent="Back/Relationship Back2"]
 visible = false
 layout_mode = 0
-offset_left = 8.0
-offset_top = 99.0
-offset_right = 889.0
-offset_bottom = 154.0
+offset_left = 7.0
+offset_top = 109.0
+offset_right = 888.0
+offset_bottom = 164.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("1_bb4m4")
-theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/normal_font_size = 20
 text = "*[Decision not found]"
-
-[node name="Time" type="RichTextLabel" parent="Back"]
-visible = false
-layout_mode = 0
-offset_left = 6.0
-offset_top = 217.0
-offset_right = 895.0
-offset_bottom = 272.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = ExtResource("1_bb4m4")
-theme_override_font_sizes/normal_font_size = 40
-text = "Time: 00:00"
-
-[node name="Big Secret" type="RichTextLabel" parent="Back"]
-visible = false
-layout_mode = 0
-offset_left = 17.0
-offset_top = 263.0
-offset_right = 898.0
-offset_bottom = 318.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_fonts/normal_font = ExtResource("1_bb4m4")
-theme_override_font_sizes/normal_font_size = 40
-text = "Big Secret: Not found"
 
 [node name="main menu" type="Button" parent="."]
 layout_mode = 0
@@ -160,7 +159,7 @@ offset_right = 478.0
 offset_bottom = 620.0
 size_flags_horizontal = 0
 size_flags_vertical = 4
-tooltip_text = "Continue Cutscene"
+tooltip_text = "Return to main menu"
 theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_fonts/font = ExtResource("1_bb4m4")
 theme_override_font_sizes/font_size = 34
@@ -169,7 +168,7 @@ icon = ExtResource("2_t1duq")
 flat = true
 expand_icon = true
 script = ExtResource("3_t1duq")
-switch_to_scene = ExtResource("4_a6sm7")
+end_with_scene_path = "uid://dqhym4kq6vyim"
 
 [node name="Next" type="Button" parent="."]
 layout_mode = 0
@@ -179,7 +178,7 @@ offset_right = 1114.0
 offset_bottom = 620.0
 size_flags_horizontal = 0
 size_flags_vertical = 4
-tooltip_text = "Continue Cutscene"
+tooltip_text = "[Next Chapter still in development]"
 theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
 theme_override_fonts/font = ExtResource("1_bb4m4")
 theme_override_font_sizes/font_size = 34

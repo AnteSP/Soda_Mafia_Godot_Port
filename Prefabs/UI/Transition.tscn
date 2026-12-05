@@ -120,9 +120,8 @@ text = "Whooa a text thibng???!?!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="dummy_CS_reference" type="AnimationPlayer" parent="Transition" node_paths=PackedStringArray("transition")]
+[node name="dummy_CS_reference" type="AnimationPlayer" parent="Transition"]
 process_mode = 4
 script = ExtResource("2_o8ekl")
 start_on_ready = false
-transition = NodePath("../..")
 metadata/_custom_type_script = "uid://c26fwd1q8awsq"

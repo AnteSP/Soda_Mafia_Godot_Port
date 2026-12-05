@@ -1,10 +1,9 @@
-[gd_scene load_steps=35 format=3 uid="uid://dqhym4kq6vyim"]
+[gd_scene load_steps=37 format=3 uid="uid://dqhym4kq6vyim"]
 
 [ext_resource type="Texture2D" uid="uid://b4o741n28woq7" path="res://gangsta_elite.jpg" id="1_qqwyt"]
 [ext_resource type="Texture2D" uid="uid://d0vefhxldagfk" path="res://Start Screen-Sheet1.png" id="2_iv0vr"]
 [ext_resource type="Script" uid="uid://db240uog5wl2q" path="res://scripts/Utils.gd" id="3_5d0og"]
 [ext_resource type="Texture2D" uid="uid://b1fcyani76hpo" path="res://sprites/UI/play 1.png" id="3_n1emc"]
-[ext_resource type="PackedScene" uid="uid://ck46hd5aiskji" path="res://Scenes/Ch1_Intro.tscn" id="4_mw7qi"]
 [ext_resource type="AudioStream" uid="uid://mx766w0auhhp" path="res://sound/TV turn on.mp3" id="5_5d0og"]
 [ext_resource type="Shader" uid="uid://ddtf7047f335t" path="res://SCREEN.gdshader" id="5_iv0vr"]
 [ext_resource type="Texture2D" uid="uid://ox551fu321l3" path="res://sprites/UI/play 2.png" id="6_7bqju"]
@@ -13,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://dgs3y7qvku0bh" path="res://images/cardboard.png" id="9_r6v61"]
 [ext_resource type="Texture2D" uid="uid://cctpvvlphcd3h" path="res://images/wood.png" id="10_jybf4"]
 [ext_resource type="Texture2D" uid="uid://cnlnwfo1pf76l" path="res://images/bristol.png" id="11_ixj22"]
+[ext_resource type="Texture2D" uid="uid://05ilhot78ach" path="res://Square.png" id="13_ixj22"]
+[ext_resource type="Script" uid="uid://ci6kcytukredx" path="res://mousemover2.gd" id="14_3ug8y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
 atlas = ExtResource("2_iv0vr")
@@ -165,6 +166,9 @@ shader = ExtResource("5_iv0vr")
 shader_parameter/distortion_strength = 0.0
 shader_parameter/zoom = 1.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ug8y"]
+size = Vector2(88, 79)
+
 [node name="main menu" type="Node2D"]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -269,7 +273,7 @@ icon = ExtResource("3_n1emc")
 flat = true
 expand_icon = true
 script = ExtResource("3_5d0og")
-switch_to_scene = ExtResource("4_mw7qi")
+end_with_scene_path = "uid://ck46hd5aiskji"
 screen_material = NodePath("../../../../../../TV effects/TV Shader")
 mouse_blocked = NodePath("../../../../../MOUSEBLOCKER")
 
@@ -287,7 +291,6 @@ icon = ExtResource("6_7bqju")
 flat = true
 expand_icon = true
 script = ExtResource("3_5d0og")
-switch_to_scene = ExtResource("4_mw7qi")
 screen_material = NodePath("../../../../../../TV effects/TV Shader")
 
 [node name="Chapter2" type="ColorRect" parent="CanvasLayer/Control/ScrollContainer/VBoxContainer"]
@@ -343,7 +346,6 @@ icon = ExtResource("3_n1emc")
 flat = true
 expand_icon = true
 script = ExtResource("3_5d0og")
-switch_to_scene = ExtResource("4_mw7qi")
 screen_material = NodePath("../../../../../../TV effects/TV Shader")
 
 [node name="Play2" type="Button" parent="CanvasLayer/Control/ScrollContainer/VBoxContainer/Chapter2/TextureRect" node_paths=PackedStringArray("screen_material")]
@@ -360,7 +362,6 @@ icon = ExtResource("6_7bqju")
 flat = true
 expand_icon = true
 script = ExtResource("3_5d0og")
-switch_to_scene = ExtResource("4_mw7qi")
 screen_material = NodePath("../../../../../../TV effects/TV Shader")
 
 [node name="Chapter3" type="ColorRect" parent="CanvasLayer/Control/ScrollContainer/VBoxContainer"]
@@ -412,7 +413,6 @@ icon = ExtResource("3_n1emc")
 flat = true
 expand_icon = true
 script = ExtResource("3_5d0og")
-switch_to_scene = ExtResource("4_mw7qi")
 screen_material = NodePath("../../../../../../TV effects/TV Shader")
 
 [node name="Play2" type="Button" parent="CanvasLayer/Control/ScrollContainer/VBoxContainer/Chapter3/TextureRect" node_paths=PackedStringArray("screen_material")]
@@ -429,7 +429,6 @@ icon = ExtResource("6_7bqju")
 flat = true
 expand_icon = true
 script = ExtResource("3_5d0og")
-switch_to_scene = ExtResource("4_mw7qi")
 screen_material = NodePath("../../../../../../TV effects/TV Shader")
 
 [node name="Chapter4" type="ColorRect" parent="CanvasLayer/Control/ScrollContainer/VBoxContainer"]
@@ -482,7 +481,6 @@ icon = ExtResource("3_n1emc")
 flat = true
 expand_icon = true
 script = ExtResource("3_5d0og")
-switch_to_scene = ExtResource("4_mw7qi")
 screen_material = NodePath("../../../../../../TV effects/TV Shader")
 
 [node name="Play2" type="Button" parent="CanvasLayer/Control/ScrollContainer/VBoxContainer/Chapter4/TextureRect" node_paths=PackedStringArray("screen_material")]
@@ -499,7 +497,6 @@ icon = ExtResource("6_7bqju")
 flat = true
 expand_icon = true
 script = ExtResource("3_5d0og")
-switch_to_scene = ExtResource("4_mw7qi")
 screen_material = NodePath("../../../../../../TV effects/TV Shader")
 
 [node name="Button2" type="Button" parent="CanvasLayer/Control/ScrollContainer/VBoxContainer"]
@@ -570,6 +567,41 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
+
+[node name="boxes" type="Node2D" parent="CanvasLayer"]
+position = Vector2(127, -106)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="CanvasLayer/boxes"]
+position = Vector2(225, 419)
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/boxes/RigidBody2D"]
+shape = SubResource("RectangleShape2D_3ug8y")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/boxes/RigidBody2D"]
+texture = ExtResource("13_ixj22")
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="CanvasLayer/boxes"]
+position = Vector2(279, 471)
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/boxes/RigidBody2D2"]
+shape = SubResource("RectangleShape2D_3ug8y")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/boxes/RigidBody2D2"]
+texture = ExtResource("13_ixj22")
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="CanvasLayer/boxes"]
+script = ExtResource("14_3ug8y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/boxes/AnimatableBody2D"]
+position = Vector2(122, 515)
+shape = SubResource("RectangleShape2D_3ug8y")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/boxes/AnimatableBody2D"]
+self_modulate = Color(0.9420783, 0, 0.18683493, 1)
+position = Vector2(122, 515)
+texture = ExtResource("13_ixj22")
 
 [connection signal="button_down" from="CanvasLayer/Control/ScrollContainer/VBoxContainer/Chapter1/TextureRect/Play" to="CanvasLayer/Control/ScrollContainer/VBoxContainer/Chapter1/TextureRect/Play" method="_on_button_down"]
 [connection signal="button_up" from="CanvasLayer/Control/ScrollContainer/VBoxContainer/Chapter1/TextureRect/Play" to="CanvasLayer/Control/ScrollContainer/VBoxContainer/Chapter1/TextureRect/Play" method="_on_button_up"]

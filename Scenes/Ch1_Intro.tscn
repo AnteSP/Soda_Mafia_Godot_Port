@@ -1822,7 +1822,7 @@ tile_set = SubResource("TileSet_ktssj")
 rendering_quadrant_size = 32
 
 [node name="player" parent="TileMapLayer" instance=ExtResource("2_6ui25")]
-position = Vector2(433, 132)
+position = Vector2(400, 109)
 Inventory = ExtResource("3_n2c5f")
 
 [node name="player_ruler" parent="TileMapLayer" instance=ExtResource("8_vdnnh")]
@@ -2184,7 +2184,7 @@ metadata/_edit_use_anchors_ = true
 stream = ExtResource("16_ur4j3")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.570946, 0.626316, 0.710555, 1)
+color = Color(0.28627452, 0.32941177, 0.39607844, 1)
 
 [node name="Ground" type="Node" parent="."]
 

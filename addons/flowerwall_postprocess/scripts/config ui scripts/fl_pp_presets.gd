@@ -1,4 +1,4 @@
-extends OptionButton
+class_name CRT_PRESETS extends OptionButton
 
 @export var color_compression: HSlider
 @export var downscale: HSlider
@@ -15,10 +15,12 @@ extends OptionButton
 @export var bloom_t: HSlider
 @export var bloom_i: HSlider
 @export var rgb: CheckButton
+static var current: CRT_PRESETS
 
 func _ready() -> void:
 	connect("item_selected", _on_preset_selected)
 	select(-1)
+	current = self
 
 func _on_preset_selected(value:int) -> void:
 	match value:
@@ -140,3 +142,19 @@ func _on_preset_selected(value:int) -> void:
 			bloom_t.value = 0.18#pos
 			bloom_i.value = 3#pos
 			rgb.button_pressed = true
+		7: #NOTHING
+			color_compression.value = 0#pos off
+			downscale.value = 0#pos off
+			preblur_sl.value = 0
+			grain_sl.value = 0#pos off
+			scanlines_sl.value = 0#pos off
+			scanlines_size_slider.value = 0#pos off
+			curve_sl.value = 0#pos off
+			vignette_size_sl.value = 0#pos off
+			vignette_smoothness_sl.value = 0#pos off
+			wiggle_sl.value = 0#pos off
+			chromaberr_sl.value = 0#pos off
+			brightness.value = 0#pos off
+			bloom_t.value = 0#pos
+			bloom_i.value = 0#pos
+			rgb.button_pressed = false
